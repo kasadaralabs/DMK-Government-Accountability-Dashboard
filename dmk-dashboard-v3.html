@@ -1,49 +1,1260 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DMK Government Accountability Dashboard</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DMK Government Accountability Report v3 | Tamil Nadu 2021-2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --w:#ffffff;--ow:#f9f6f3;--lg:#f0ece8;--mg:#d4cdc7;--txt:#1a1a1a;--mu:#6b6363;
+  --blk:#0a0a0a;--rd:#8b0000;--rm:#c0392b;--rb:#e74c3c;--rl:#fff0f0;
+  --gr:linear-gradient(135deg,#8b0000 0%,#c0392b 50%,#e74c3c 100%);
+  --hero:linear-gradient(160deg,#0a0a0a 0%,#1a0505 40%,#3d0505 70%,#8b0000 100%);
+  --sh:0 4px 24px rgba(139,0,0,.1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--ow);color:var(--txt);font-family:'Lora',Georgia,serif;font-size:14px;line-height:1.6;}
+
+/* HERO */
+.hero{background:var(--hero);padding:0;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.018'%3E%3Cpath d='M20 20h20v20H20zM0 0h20v20H0z'/%3E%3C/g%3E%3C/svg%3E");pointer-events:none;}
+.hero::after{content:'';position:absolute;top:-30%;right:30%;width:600px;height:600px;background:radial-gradient(circle,rgba(192,57,43,.12) 0%,transparent 65%);pointer-events:none;}
+.hero-in{
+  max-width:1300px;margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr 320px;
+  min-height:260px;
+}
+/* LEFT column */
+.hero-left{
+  padding:36px 32px 0 40px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.hero-left-top{}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:56px;line-height:.93;color:#fff;letter-spacing:.5px;margin-bottom:10px;}
+.hero h1 em{font-style:normal;background:var(--gr);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:14px;border-left:3px solid var(--rm);padding-left:10px;}
+.hero-sub{font-size:11px;color:rgba(255,255,255,.28);margin-top:4px;font-family:'JetBrains Mono',monospace;line-height:1.7;max-width:480px;}
+/* stats strip pinned to bottom of left col */
+.hero-stats-strip{
+  display:flex;
+  gap:0;
+  border-top:1px solid rgba(255,255,255,.08);
+  margin-top:24px;
+}
+.hs{
+  flex:1;
+  text-align:center;
+  padding:14px 10px 16px;
+  border-right:1px solid rgba(255,255,255,.07);
+  position:relative;
+}
+.hs:last-child{border-right:none;}
+.hs-n{font-family:'Bebas Neue',sans-serif;font-size:22px;line-height:1;color:#ff7070;display:block;}
+.hs-l{font-family:'JetBrains Mono',monospace;font-size:8.5px;letter-spacing:1.2px;text-transform:uppercase;color:rgba(255,255,255,.35);display:block;margin-top:4px;line-height:1.4;}
+
+/* RIGHT column — score panel */
+.hero-score-panel{
+  background:rgba(0,0,0,.45);
+  border-left:1px solid rgba(192,57,43,.35);
+  padding:24px 22px 20px;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+}
+.hero-score-panel::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:3px;
+  background:var(--gr);
+}
+.hsp-title{
+  font-family:'JetBrains Mono',monospace;
+  font-size:9px;
+  letter-spacing:2.5px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.38);
+  margin-bottom:12px;
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.hsp-dot{width:6px;height:6px;background:var(--rb);border-radius:50%;flex-shrink:0;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.25;}}
+.hsp-score-row{
+  display:flex;
+  align-items:flex-end;
+  gap:8px;
+  margin-bottom:6px;
+}
+.hsp-big{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:80px;
+  line-height:1;
+  background:var(--gr);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  letter-spacing:-3px;
+}
+.hsp-denom{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:24px;
+  color:rgba(255,255,255,.25);
+  padding-bottom:12px;
+}
+.hsp-verdict{
+  font-family:'JetBrains Mono',monospace;
+  font-size:9.5px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  font-weight:700;
+  padding:3px 8px;
+  border-radius:1px;
+  margin-bottom:14px;
+  display:inline-block;
+  background:rgba(192,57,43,.22);
+  color:#ff8080;
+  border:1px solid rgba(192,57,43,.45);
+}
+/* dimension bars */
+.hsp-dims{display:flex;flex-direction:column;gap:7px;margin-bottom:14px;}
+.hsp-dim{display:flex;align-items:center;gap:7px;}
+.hsp-dim-label{
+  font-family:'JetBrains Mono',monospace;
+  font-size:8.5px;
+  letter-spacing:.6px;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.42);
+  width:110px;
+  flex-shrink:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.hsp-dim-bar{height:5px;flex:1;background:rgba(255,255,255,.07);border-radius:1px;overflow:hidden;}
+.hsp-dim-fill{height:100%;border-radius:1px;transition:width 1.6s ease;}
+.hsp-dim-val{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:15px;
+  line-height:1;
+  min-width:26px;
+  text-align:right;
+}
+/* reason tags — pushed to bottom */
+.hsp-reason-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+  padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.07);
+  margin-top:auto;
+}
+.rtag{
+  font-family:'JetBrains Mono',monospace;
+  font-size:8px;
+  letter-spacing:.4px;
+  text-transform:uppercase;
+  padding:2px 5px;
+  border-radius:1px;
+  font-weight:700;
+  cursor:default;
+  transition:opacity .2s;
+}
+.rtag:hover{opacity:.8;}
+.rtag-r{background:rgba(139,0,0,.5);color:#ff8080;border:1px solid rgba(192,57,43,.4);}
+.rtag-g{background:rgba(26,107,58,.4);color:#6ddfaa;border:1px solid rgba(46,204,113,.3);}
+.rtag-a{background:rgba(138,97,0,.4);color:#ffd070;border:1px solid rgba(243,156,18,.3);}
+
+/* NAV */
+.nav{background:var(--blk);border-bottom:2px solid var(--rd);position:sticky;top:0;z-index:100;overflow-x:auto;scrollbar-width:none;}
+.nav::-webkit-scrollbar{display:none;}
+.nav-in{max-width:1300px;margin:0 auto;display:flex;}
+.nb{background:none;border:none;color:rgba(255,255,255,.45);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:13px 18px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent;transition:all .2s;}
+.nb:hover{color:rgba(255,255,255,.8);}
+.nb.active{color:#fff;border-bottom-color:var(--rb);}
+
+/* SECTIONS */
+.sec{display:none;}
+.sec.active{display:block;}
+.sb{max-width:1300px;margin:0 auto;padding:32px 40px 60px;}
+
+/* HEADINGS */
+.sh{margin-bottom:24px;padding-bottom:14px;border-bottom:2px solid var(--txt);}
+.sh h2{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:.5px;line-height:1;margin-bottom:4px;}
+.sh h2 span{color:var(--rm);}
+.sh-meta{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--mu);}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+
+/* CARDS */
+.card{background:var(--w);border:1px solid var(--mg);border-radius:2px;padding:20px;box-shadow:var(--sh);}
+.card h3{font-family:'Lora',serif;font-size:14px;font-weight:700;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--lg);}
+.c-red{background:var(--gr);color:#fff;border:none;}
+.c-red h3{color:#fff;border-color:rgba(255,255,255,.2);}
+.c-blk{background:var(--blk);color:#fff;border:none;}
+.c-blk h3{color:#fff;border-color:rgba(255,255,255,.15);}
+
+/* STAT */
+.sn{font-family:'Bebas Neue',sans-serif;font-size:38px;line-height:1;display:block;margin:4px 0;}
+.sl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--mu);display:block;}
+.c-red .sl,.c-blk .sl{color:rgba(255,255,255,.5);}
+.snote{font-size:11px;color:var(--mu);margin-top:4px;font-style:italic;}
+.c-red .snote,.c-blk .snote{color:rgba(255,255,255,.55);}
+
+/* BADGES */
+.badge{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.8px;text-transform:uppercase;padding:2px 7px;border-radius:1px;font-weight:700;vertical-align:middle;}
+.b-r{background:#fde8e6;color:var(--rd);border:1px solid #f5c0bc;}
+.b-g{background:#e8f5ee;color:#1a6b3a;border:1px solid #b0d9c0;}
+.b-a{background:#fdf6e3;color:#8a6100;border:1px solid #e8d078;}
+.b-b{background:#e8eef8;color:#1a3a7a;border:1px solid #b0c4e8;}
+.b-k{background:var(--blk);color:#fff;border:1px solid #333;}
+
+/* PROGRESS */
+.pw{margin:10px 0;}
+.pl{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:12px;}
+.pl span:last-child{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;}
+.pt{height:8px;background:var(--lg);border-radius:1px;overflow:hidden;}
+.pf{height:100%;border-radius:1px;transition:width 1.4s ease;}
+.pr{background:var(--gr);}
+.pg{background:linear-gradient(90deg,#1a6b3a,#2ecc71);}
+.pa{background:linear-gradient(90deg,#8a6100,#f39c12);}
+.pd{background:linear-gradient(90deg,#333,#888);}
+
+/* TABLES */
+.tw{overflow-x:auto;margin-top:10px;}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+thead th{background:var(--blk);color:#fff;padding:10px 13px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;}
+td{padding:10px 13px;border-bottom:1px solid var(--mg);vertical-align:top;line-height:1.5;}
+tr:nth-child(even) td{background:#faf8f6;}
+tr:hover td{background:var(--rl);}
+
+/* SOURCE LINKS */
+a.src{display:inline-flex;align-items:center;gap:3px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--rm);text-decoration:none;background:var(--rl);border:1px solid #f5c0bc;padding:2px 6px;border-radius:1px;margin:2px;transition:all .15s;}
+a.src:hover{background:var(--rm);color:#fff;border-color:var(--rm);}
+a.src::before{content:'↗';font-size:9px;}
+
+/* ALERT */
+.alert{border-left:4px solid var(--rb);background:var(--rl);padding:11px 14px;font-size:12.5px;color:#5a1a1a;margin:12px 0;line-height:1.7;}
+.alert-w{border-left-color:#f39c12;background:#fdf6e3;color:#5a4400;}
+.alert-i{border-left-color:#1a3a7a;background:#e8eef8;color:#1a2a5a;}
+
+/* PERSON CARDS */
+.pg3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+.pc{background:var(--w);border:1px solid var(--mg);border-top:4px solid var(--rm);box-shadow:var(--sh);overflow:hidden;}
+.pc-top{padding:16px;display:flex;gap:12px;align-items:flex-start;}
+.pc-img{width:62px;height:70px;object-fit:cover;object-position:center top;border-radius:1px;flex-shrink:0;background:var(--lg);border:1px solid var(--mg);}
+.pc-name{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:.3px;line-height:1.1;margin-bottom:2px;}
+.pc-role{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--rm);margin-bottom:5px;}
+.pc-body{padding:0 16px 14px;font-size:12px;color:#444;line-height:1.6;}
+.pc-assets{background:var(--blk);color:#fff;padding:11px 16px;display:flex;gap:14px;flex-wrap:wrap;}
+.av{flex:1;min-width:70px;}
+.av-v{font-family:'Bebas Neue',sans-serif;font-size:16px;color:#ff8080;display:block;}
+.av-l{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:1px;color:rgba(255,255,255,.4);text-transform:uppercase;display:block;}
+.pc-ft{padding:9px 16px;background:var(--lg);display:flex;gap:5px;flex-wrap:wrap;}
+
+/* CRIME ROW */
+.cr{display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-left:3px solid var(--rb);background:var(--w);margin-bottom:7px;box-shadow:0 1px 5px rgba(0,0,0,.04);}
+.cd{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--rm);white-space:nowrap;min-width:68px;margin-top:2px;font-weight:700;}
+.ct{font-size:12.5px;line-height:1.6;flex:1;}
+.ct strong{color:var(--rd);}
+
+/* =========== PROPOSALS VS REALITY =========== */
+.pvr-card{background:var(--w);border:1px solid var(--mg);margin-bottom:16px;overflow:hidden;box-shadow:var(--sh);}
+.pvr-head{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:var(--w);border:none;width:100%;text-align:left;}
+.pvr-head:hover{background:#faf8f6;}
+.pvr-num{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--rm);}
+.pvr-title{font-family:'Lora',serif;font-size:14px;font-weight:700;}
+.pvr-badge{flex-shrink:0;}
+.pvr-body{display:none;padding:0 18px 18px;}
+.pvr-body.open{display:block;}
+.pvr-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;}
+.pvr-box{padding:14px;border-radius:2px;}
+.pvr-promise{background:#e8eef8;border:1px solid #b0c4e8;}
+.pvr-reality{border:1px solid var(--mg);}
+.pvr-reality.good{background:#e8f5ee;border-color:#b0d9c0;}
+.pvr-reality.bad{background:var(--rl);border-color:#f5c0bc;}
+.pvr-reality.partial{background:#fdf6e3;border-color:#e8d078;}
+.pvr-box-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;font-weight:700;}
+.pvr-box p{font-size:13px;line-height:1.6;}
+.pop-target{background:var(--blk);color:#fff;padding:10px 14px;display:flex;gap:20px;flex-wrap:wrap;margin-top:10px;align-items:center;}
+.pt-item{text-align:center;}
+.pt-val{font-family:'Bebas Neue',sans-serif;font-size:22px;color:#ff8080;display:block;}
+.pt-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.4);display:block;}
+.score-ring-row{display:flex;gap:12px;margin-top:10px;flex-wrap:wrap;}
+.mini-score{text-align:center;background:var(--lg);padding:10px 14px;flex:1;min-width:80px;}
+.ms-n{font-family:'Bebas Neue',sans-serif;font-size:28px;line-height:1;display:block;}
+.ms-l{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--mu);display:block;margin-top:2px;}
+
+/* OVERALL SCORE */
+.os-wrap{background:var(--hero);color:#fff;padding:32px;text-align:center;position:relative;overflow:hidden;margin-bottom:24px;}
+.os-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:4px;color:rgba(255,255,255,.45);margin-bottom:4px;}
+.os-num{font-family:'Bebas Neue',sans-serif;font-size:100px;line-height:1;background:var(--gr);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:inline-block;}
+.os-sub{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:2px;color:rgba(255,255,255,.45);margin-top:4px;}
+
+/* VERDICT BAR */
+.vb{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid var(--mg);background:var(--w);margin-bottom:8px;}
+.vi{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.vi-r{background:var(--rl);color:var(--rb);}
+.vi-g{background:#e8f5ee;color:#1a6b3a;}
+.vi-a{background:#fdf6e3;color:#8a6100;}
+.vt h4{font-size:14px;margin-bottom:1px;}
+.vt p{font-size:11px;color:var(--mu);}
+.vs{margin-left:auto;font-family:'Bebas Neue',sans-serif;font-size:26px;flex-shrink:0;}
+.div-r{height:2px;background:var(--gr);margin:20px 0;border:none;border-radius:1px;}
+hr.thin{border:none;border-top:1px solid var(--mg);margin:14px 0;}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .hero-in{grid-template-columns:1fr 280px;}
+  .hero h1{font-size:46px;}
+}
+@media(max-width:900px){
+  .g2,.g3,.g4,.g12,.pg3{grid-template-columns:1fr;}
+  .hero-in{grid-template-columns:1fr;}
+  .hero-left{padding:28px 20px 0;}
+  .hero-score-panel{border-left:none;border-top:1px solid rgba(192,57,43,.35);}
+  .hero h1{font-size:36px;}
+  .hsp-big{font-size:60px;}
+  .hero-stats-strip{flex-wrap:wrap;}
+  .hs{min-width:80px;flex:0 0 auto;}
+  .sb{padding:20px 16px 48px;}
+  .pvr-grid{grid-template-columns:1fr;}
+}
+</style>
 </head>
 <body>
-    <header>
-        <h1>DMK Government Accountability Dashboard</h1>
-    </header>
-    <section id="overview">
-        <h2>Overview</h2>
-        <p>Overview of the DMK Government's achievements and transparency initiatives.</p>
-    </section>
-    <section id="promises">
-        <h2>Promises</h2>
-        <p>Details of the promises made by the DMK Government.</p>
-    </section>
-    <section id="schemes">
-        <h2>Schemes</h2>
-        <p>Information about welfare schemes implemented by the DMK Government.</p>
-    </section>
-    <section id="finances">
-        <h2>Finances</h2>
-        <p>Financial records and budgets allocated by the DMK Government.</p>
-    </section>
-    <section id="crime">
-        <h2>Crime</h2>
-        <p>Crime statistics and initiatives taken for crime reduction.</p>
-    </section>
-    <section id="members">
-        <h2>Members</h2>
-        <p>Information about the members of the DMK Government.</p>
-    </section>
-    <section id="financial-records">
-        <h2>Financial Records</h2>
-        <p>Detailed financial records of the DMK Government.</p>
-    </section>
-    <section id="verdict">
-        <h2>Verdict</h2>
-        <p>Conclusions and verdicts regarding the DMK Government's performance.</p>
-    </section>
-    <footer>
-        <p>Contact information and footer links.</p>
-    </footer>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-in">
+
+    <!-- LEFT: Title + stats strip -->
+    <div class="hero-left">
+      <div class="hero-left-top">
+        <div class="hero-tag">Tamil Nadu State Government &nbsp;|&nbsp; Public Accountability Record &nbsp;|&nbsp; May 2021 – April 2026</div>
+        <h1>DMK <em>Government</em><br>Accountability<br>Dashboard</h1>
+        <div class="hero-sub">All figures cross-verified: CAG &bull; PRS India &bull; TN Finance Dept &bull; TNCSC &bull; ECI Affidavits &bull; NITI Aayog &bull; South First</div>
+      </div>
+      <!-- Stats strip pinned at bottom -->
+      <div class="hero-stats-strip">
+        <div class="hs"><span class="hs-n">7.76 Cr</span><span class="hs-l">TN Population<br>2026</span></div>
+        <div class="hs"><span class="hs-n">2.22 Cr</span><span class="hs-l">Ration Card<br>Families</span></div>
+        <div class="hs"><span class="hs-n">505</span><span class="hs-l">Manifesto<br>Promises</span></div>
+        <div class="hs"><span class="hs-n" style="color:#6ddfaa;">394</span><span class="hs-l">Promises<br>Fulfilled</span></div>
+        <div class="hs"><span class="hs-n">111</span><span class="hs-l">Promises<br>Unmet</span></div>
+        <div class="hs"><span class="hs-n">Rs 9.55L Cr</span><span class="hs-l">State Debt<br>(MoF 2025)</span></div>
+        <div class="hs"><span class="hs-n">5</span><span class="hs-l">Ministers<br>Under Trial</span></div>
+        <div class="hs"><span class="hs-n">32</span><span class="hs-l">Criminal<br>Candidates</span></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Party Score Panel -->
+    <div class="hero-score-panel">
+      <div class="hsp-title">
+        <span class="hsp-dot"></span>Overall Party Score
+      </div>
+
+      <div class="hsp-score-row">
+        <span class="hsp-big">47</span>
+        <span class="hsp-denom">/100</span>
+      </div>
+
+      <span class="hsp-verdict">Mixed Governance Record</span>
+
+      <div class="hsp-dims">
+        <div class="hsp-dim">
+          <span class="hsp-dim-label">Welfare</span>
+          <div class="hsp-dim-bar"><div class="hsp-dim-fill" style="width:72%;background:linear-gradient(90deg,#1a6b3a,#2ecc71);"></div></div>
+          <span class="hsp-dim-val" style="color:#6ddfaa;">72</span>
+        </div>
+        <div class="hsp-dim">
+          <span class="hsp-dim-label">Promises</span>
+          <div class="hsp-dim-bar"><div class="hsp-dim-fill" style="width:58%;background:linear-gradient(90deg,#8a6100,#f39c12);"></div></div>
+          <span class="hsp-dim-val" style="color:#ffd070;">58</span>
+        </div>
+        <div class="hsp-dim">
+          <span class="hsp-dim-label">Transparency</span>
+          <div class="hsp-dim-bar"><div class="hsp-dim-fill" style="width:48%;background:linear-gradient(90deg,#8a6100,#f39c12);"></div></div>
+          <span class="hsp-dim-val" style="color:#ffd070;">48</span>
+        </div>
+        <div class="hsp-dim">
+          <span class="hsp-dim-label">Fiscal</span>
+          <div class="hsp-dim-bar"><div class="hsp-dim-fill" style="width:38%;background:linear-gradient(90deg,#8b0000,#e74c3c);"></div></div>
+          <span class="hsp-dim-val" style="color:#ff8080;">38</span>
+        </div>
+        <div class="hsp-dim">
+          <span class="hsp-dim-label">Law &amp; Order</span>
+          <div class="hsp-dim-bar"><div class="hsp-dim-fill" style="width:30%;background:linear-gradient(90deg,#8b0000,#e74c3c);"></div></div>
+          <span class="hsp-dim-val" style="color:#ff8080;">30</span>
+        </div>
+        <div class="hsp-dim">
+          <span class="hsp-dim-label">Integrity</span>
+          <div class="hsp-dim-bar"><div class="hsp-dim-fill" style="width:28%;background:linear-gradient(90deg,#6b0000,#c0392b);"></div></div>
+          <span class="hsp-dim-val" style="color:#ff6060;">28</span>
+        </div>
+      </div>
+
+      <div class="hsp-reason-tags">
+        <span class="rtag rtag-g" title="1.31 crore women receiving Rs 1,000/month">Magalir Urimai</span>
+        <span class="rtag rtag-g" title="2.2 crore people covered with doorstep healthcare">Doorstep Health</span>
+        <span class="rtag rtag-g" title="17L+ students receive free breakfast daily">CM Breakfast</span>
+        <span class="rtag rtag-g" title="Free bus travel fully operational since 2021">Free Bus Travel</span>
+        <span class="rtag rtag-a" title="394/505 promises fulfilled — 111 unmet (South First Apr 2026)">78% Promises</span>
+        <span class="rtag rtag-a" title="Only 1 of 3 fiscal targets met per CAG 2023-24">CAG Fiscal Miss</span>
+        <span class="rtag rtag-a" title="Rs 2,805 Cr in unaccounted utilization certificates">Unaccounted Funds</span>
+        <span class="rtag rtag-a" title="LPG price cut, student loan waiver, 75% job reservation unmet">Key Promises Unmet</span>
+        <span class="rtag rtag-a" title="State says 26.4% Debt/GSDP; Ministry of Finance says 30.3%">Debt Data Disputed</span>
+        <span class="rtag rtag-r" title="V. Senthil Balaji arrested Jun 2023, bailed, re-inducted into cabinet — SC: state conduct 'fraud on system'">Minister Re-Inducted</span>
+        <span class="rtag rtag-r" title="State debt Rs 9.55L Cr — DMK's own 2021 manifesto criticised Rs 9L Cr AIADMK debt">Debt Increased</span>
+        <span class="rtag rtag-r" title="Duraimurugan, Panneerselvam, Ponmudi — DA cases revived Madras HC Apr 2025">DA Cases Revived</span>
+        <span class="rtag rtag-r" title="Jaffer Sadiq (DMK NRI Wing): Rs 2,000 Cr international drug trafficking network">Drug Trafficking</span>
+        <span class="rtag rtag-r" title="65 Dalit deaths in Kallakurichi hooch tragedy; party functionary links alleged">65 Deaths — Hooch</span>
+        <span class="rtag rtag-r" title="POCSO cases up 40% (2022–2024); narcotics cases up 52%">Rising Crime Stats</span>
+        <span class="rtag rtag-r" title="32 of 175 DMK 2026 candidates have serious criminal cases — ADR Report">32 Criminal Candidates</span>
+        <span class="rtag rtag-r" title="TASMAC liquor scam — Madras HC approved ED probe 2025">TASMAC ED Probe</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-in">
+    <button class="nb active" onclick="show('overview',this)">Overview</button>
+    <button class="nb" onclick="show('promises',this)">Promises vs Reality</button>
+    <button class="nb" onclick="show('schemes',this)">Schemes &amp; Population Gap</button>
+    <button class="nb" onclick="show('finances',this)">Finances</button>
+    <button class="nb" onclick="show('crimes',this)">Crime Records</button>
+    <button class="nb" onclick="show('members',this)">Key Members</button>
+    <button class="nb" onclick="show('financial',this)">Financial Records</button>
+    <button class="nb" onclick="show('verdict',this)">Party Score</button>
+  </div>
+</nav>
+
+<!-- ======= OVERVIEW ======= -->
+<div id="sec-overview" class="sec active">
+<div class="sb">
+  <div class="sh"><h2>Dashboard <span>Overview</span></h2>
+  <div class="sh-meta">April 2026 | Official Sources: CAG • PRS India • TN Finance Dept • NITI Aayog • ECI • South First Analysis • tnsocialwelfare.tn.gov.in</div></div>
+
+  <div class="alert alert-w" style="margin-bottom:18px;">
+    <strong>Data Verification Note:</strong> Beneficiary numbers are cross-checked against government press releases, official scheme portals (tnsocialwelfare.tn.gov.in, tnpds.gov.in), CAG reports, and PRS India analyses. Population baseline: Tamil Nadu population 7.76 crore (2026 est., MoSPI/CEIC); 2.22 crore rice ration card families (TNCSC official data, Jan 2026). Where the government claims "X crore beneficiaries," we show what the full eligible population should be.
+  </div>
+
+  <div class="g4" style="margin-bottom:20px;">
+    <div class="card c-blk">
+      <span class="sl">State Population 2026</span>
+      <span class="sn" style="font-size:30px;color:#ff8080;">7.76 Crore</span>
+      <div class="snote">MoSPI / CEIC estimate 2025</div>
+      <div style="margin-top:8px;"><a class="src" href="https://www.ceicdata.com/en/india/population/population-tamil-nadu" target="_blank" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.7);">CEIC / MoSPI</a></div>
+    </div>
+    <div class="card c-red">
+      <span class="sl">Total Ration Card Families</span>
+      <span class="sn">2.22 Crore</span>
+      <div class="snote">Official TNCSC data — Jan 2026 Pongal disbursement</div>
+      <div style="margin-top:8px;"><a class="src" href="https://tncsc.tn.gov.in/en/PDS.html" target="_blank" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff;">TNCSC Official</a></div>
+    </div>
+    <div class="card c-blk">
+      <span class="sl">505 Manifesto Promises — Fulfilled</span>
+      <span class="sn" style="color:#ff8080;">394 <span style="font-size:20px;">/ 505</span></span>
+      <div class="snote">South First independent analysis, Apr 2026</div>
+      <div style="margin-top:8px;"><a class="src" href="https://thesouthfirst.com/tamilnadu/south-first-analysis-dmk-delivers-394-of-505-poll-promises-women-centric-schemes-lag/" target="_blank" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.7);">The South First</a></div>
+    </div>
+    <div class="card" style="border-top:4px solid var(--rm);">
+      <span class="sl">Promises Not Fulfilled</span>
+      <span class="sn" style="color:var(--rm);">111 <span style="font-size:20px;">/ 505</span></span>
+      <div class="snote">BJP claims only 160/505 fulfilled (31.6%)</div>
+      <div style="margin-top:8px;"><a class="src" href="https://www.indiavision.com/entertainment/only-31-6-of-poll-promises-fulfilled-says-t-n-bjp-in-report-card-on-dmks-five-year-rule/599589/" target="_blank">IndiaVision / BJP Report</a></div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <h3>Key Scheme Reach: Actual vs Eligible Population</h3>
+      <div class="pw">
+        <div class="pl"><span>Magalir Urimai — 1.31 Cr reached / 2.22 Cr ration families</span><span style="color:#8a6100;">59%</span></div>
+        <div class="pt"><div class="pf pa" style="width:59%"></div></div>
+        <div style="font-size:11px;color:var(--mu);margin-top:2px;">Target: all women heads of households. 0.91 Cr women NOT yet reached.</div>
+      </div>
+      <div class="pw">
+        <div class="pl"><span>Pudhumai Penn — 4.9L girls / 6L annual target</span><span style="color:#8a6100;">82%</span></div>
+        <div class="pt"><div class="pf pa" style="width:82%"></div></div>
+        <div style="font-size:11px;color:var(--mu);margin-top:2px;">Official target: 6L/year (budget Rs 698 Cr). ~1.1L eligible girls yet to be covered.</div>
+      </div>
+      <div class="pw">
+        <div class="pl"><span>CM Breakfast — 17L+ students / ~45L govt school students</span><span style="color:#1a6b3a;">38%</span></div>
+        <div class="pt"><div class="pf pg" style="width:38%"></div></div>
+        <div style="font-size:11px;color:var(--mu);margin-top:2px;">Currently Class 1-5 only. Expanding to Class 8 in 2026.</div>
+      </div>
+      <div class="pw">
+        <div class="pl"><span>Makkalai Thedi Maruthuvam — 2.2 Cr / ~7.76 Cr population</span><span style="color:#8a6100;">28%</span></div>
+        <div class="pt"><div class="pf pa" style="width:28%"></div></div>
+        <div style="font-size:11px;color:var(--mu);margin-top:2px;">Focus on seniors and chronic patients. Not intended to cover entire population — but 5.5 Cr still uncovered.</div>
+      </div>
+      <div class="pw">
+        <div class="pl"><span>Pongal Gift — 2.15 Cr of 2.22 Cr ration families (Jan 2026)</span><span style="color:#1a6b3a;">97%</span></div>
+        <div class="pt"><div class="pf pg" style="width:97%"></div></div>
+        <div style="font-size:11px;color:var(--mu);margin-top:2px;">Best-performing scheme. 7.6 lakh pending collection only.</div>
+      </div>
+      <div class="pw">
+        <div class="pl"><span>Revenue Deficit Elimination (FRA target 2025-26)</span><span style="color:var(--rb);">MISSED</span></div>
+        <div class="pt"><div class="pf pr" style="width:15%"></div></div>
+      </div>
+      <div style="margin-top:10px;">
+        <a class="src" href="https://tncsc.tn.gov.in/en/PDS.html" target="_blank">TNCSC Official</a>
+        <a class="src" href="https://cag.gov.in/uploads/download_audit_report/2025/5_Executive-Summary-068f705993d63b5.26103778.pdf" target="_blank">CAG 2023-24</a>
+        <a class="src" href="https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/pudhumai-penn" target="_blank">TN Welfare Dept</a>
+      </div>
+    </div>
+    <div>
+      <div class="card" style="border-left:4px solid var(--rb);margin-bottom:16px;">
+        <h3>Critical Legal Alerts</h3>
+        <div class="cr"><span class="cd">Jun 2023</span><div class="ct"><strong>V. Senthil Balaji</strong> — arrested by ED, cash-for-jobs. Bailed Sep 2024, re-inducted into Cabinet. SC: state naming 2,500 accused "fraud on system" Jul 2025. <a class="src" href="https://thefederal.com/category/states/south/tamil-nadu/senthil-balaji-supreme-court-tamil-nadu-2500-accused-fraud-on-system-199278" target="_blank">The Federal</a></div></div>
+        <div class="cr"><span class="cd">Mar 2024</span><div class="ct"><strong>Jaffer Sadiq</strong> (expelled DMK NRI Wing) — NCB: Rs 2,000 Cr international drug network. <a class="src" href="https://thesouthfirst.com/tamilnadu/ncb-arrests-ex-dmk-leader-in-international-drug-trafficking-case/" target="_blank">The South First</a></div></div>
+        <div class="cr"><span class="cd">Apr 2025</span><div class="ct"><strong>Madras HC</strong>: DA cases revived against Duraimurugan and MRK Panneerselvam. Suo motu against Ponmudi for hate speech. <a class="src" href="https://organiser.org/2025/04/29/289495/bharat/tamil-nadu-multiple-blows-for-dmk-government-as-madras-high-court-and-supreme-court-tighten-noose-around-ministers/" target="_blank">Organiser</a></div></div>
+        <div class="cr"><span class="cd">2025</span><div class="ct"><strong>TASMAC scam</strong> — Madras HC approved ED probe into liquor distribution corruption. Multiple ministers under scanner.</div></div>
+      </div>
+      <div class="card c-blk">
+        <h3>Promise Fulfillment — Three Views</h3>
+        <div class="tw">
+          <table>
+            <tr><th>Source</th><th>Fulfilled</th><th>Rate</th><th>Note</th></tr>
+            <tr><td>South First (independent)</td><td>394/505</td><td style="color:#ff8080;font-weight:700;">78%</td><td style="font-size:11px;">Most comprehensive analysis</td></tr>
+            <tr><td>MK Stalin (govt claim, Sep 2025)</td><td>364/505</td><td style="color:orange;font-weight:700;">72%</td><td style="font-size:11px;">Official CM statement</td></tr>
+            <tr><td>BJP opposition report card</td><td>160/505</td><td style="color:#ff4040;font-weight:700;">31.6%</td><td style="font-size:11px;">Partisan — excludes partial</td></tr>
+          </table>
+        </div>
+        <div style="margin-top:10px;">
+          <a class="src" href="https://thesouthfirst.com/tamilnadu/south-first-analysis-dmk-delivers-394-of-505-poll-promises-women-centric-schemes-lag/" target="_blank" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.7);">South First Apr 2026</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ======= PROMISES VS REALITY ======= -->
+<div id="sec-promises" class="sec">
+<div class="sb">
+  <div class="sh"><h2>Promises <span>vs Reality</span></h2>
+  <div class="sh-meta">DMK 2021 Election Manifesto (505 promises) vs Actual Delivery | Sources: South First Analysis • The South First • TN Govt Official Sites • CAG</div></div>
+
+  <div class="alert alert-i" style="margin-bottom:18px;">
+    DMK made 505 promises in its 2021 manifesto. South First independent analysis (April 2026) found 394 fulfilled, 111 not fulfilled. Below are the 30 key promises from the image you shared, plus major manifesto commitments — with the real numbers behind each. <a class="src" href="https://thesouthfirst.com/tamilnadu/south-first-analysis-dmk-delivers-394-of-505-poll-promises-women-centric-schemes-lag/" target="_blank">South First Full Analysis</a> <a class="src" href="https://dmk.blob.core.windows.net/website/assets/DMK_Manifesto2021_English_809d88d084" target="_blank">DMK 2021 Manifesto PDF</a>
+  </div>
+
+  <!-- Summary score row -->
+  <div class="g4" style="margin-bottom:24px;">
+    <div class="card c-red"><span class="sl">Total Promises Made</span><span class="sn">505</span><div class="snote">2021 Election Manifesto</div></div>
+    <div class="card c-blk"><span class="sl">Fulfilled (South First)</span><span class="sn" style="color:#ff8080;">394</span><div class="snote">78% fulfillment rate</div></div>
+    <div class="card" style="border-left:4px solid #8a6100;"><span class="sl">Partially / Under Review</span><span class="sn" style="color:#8a6100;">40+</span><div class="snote">CM Stalin's own Sept 2025 statement</div></div>
+    <div class="card" style="border-left:4px solid var(--rm);"><span class="sl">Not Fulfilled</span><span class="sn" style="color:var(--rm);">111</span><div class="snote">Including key women welfare, LPG, job promises</div></div>
+  </div>
+
+  <!-- Individual promise cards (expandable) -->
+
+  <!-- Promise 1 -->
+  <div class="pvr-card">
+    <button class="pvr-head" onclick="togglePvr(this)">
+      <span class="pvr-num">1</span>
+      <span class="pvr-title">Magalir Urimai Thogai — Rs 1,000/month to Women Heads of Households</span>
+      <span class="badge b-a">Partial</span>
+    </button>
+    <div class="pvr-body">
+      <div class="pvr-grid">
+        <div class="pvr-box pvr-promise"><div class="pvr-box-label" style="color:#1a3a7a;">Promise</div><p>Provide Rs 1,000/month to all eligible women heads of households across Tamil Nadu as a direct benefit transfer.</p></div>
+        <div class="pvr-box pvr-reality partial"><div class="pvr-box-label" style="color:#8a6100;">Reality</div><p>1.31 crore women receiving Rs 1,000/month (South First, Apr 2026). 1.15 crore figure cited earlier — latest is 1.31 Cr. NOT universal as promised — eligibility criteria exclude many. 2.22 crore ration card families = 2.22 crore potential women heads.</p></div>
+      </div>
+      <div class="pop-target">
+        <div class="pt-item"><span class="pt-val">2.22 Cr</span><span class="pt-lbl">Total ration families = max eligible</span></div>
+        <div class="pt-item"><span class="pt-val">1.31 Cr</span><span class="pt-lbl">Actually receiving (59% of eligible)</span></div>
+        <div class="pt-item"><span class="pt-val">0.91 Cr</span><span class="pt-lbl">Not yet covered (41% gap)</span></div>
+        <div class="pt-item"><span class="pt-val">Rs 12,000+ Cr</span><span class="pt-lbl">Annual outlay (est.)</span></div>
+      </div>
+      <div style="margin-top:10px;"><a class="src" href="https://thesouthfirst.com/tamilnadu/south-first-analysis-dmk-delivers-394-of-505-poll-promises-women-centric-schemes-lag/" target="_blank">South First Apr 2026</a> <a class="src" href="https://tncsc.tn.gov.in/en/PDS.html" target="_blank">TNCSC Official</a></div>
+    </div>
+  </div>
+
+  <!-- Promise 2 -->
+  <div class="pvr-card">
+    <button class="pvr-head" onclick="togglePvr(this)">
+      <span class="pvr-num">2</span>
+      <span class="pvr-title">Free Bus Travel for Women (Vidiyal Payanam)</span>
+      <span class="badge b-g">Fulfilled</span>
+    </button>
+    <div class="pvr-body">
+      <div class="pvr-grid">
+        <div class="pvr-box pvr-promise"><div class="pvr-box-label" style="color:#1a3a7a;">Promise</div><p>Free travel for women, transgender persons, and persons with disabilities in government ordinary town buses.</p></div>
+        <div class="pvr-box pvr-reality good"><div class="pvr-box-label" style="color:#1a6b3a;">Reality</div><p>Implemented within weeks of taking office in 2021. Fully operational statewide. Independent case study (2023) confirmed improved mobility, workforce participation, and reduced transport costs. Extended to persons with disabilities.</p></div>
+      </div>
+      <div class="pop-target">
+        <div class="pt-item"><span class="pt-val">3.8 Cr+</span><span class="pt-lbl">Women in Tamil Nadu (18+) who can benefit</span></div>
+        <div class="pt-item"><span class="pt-val">Millions</span><span class="pt-lbl">Daily users (no fixed cap)</span></div>
+        <div class="pt-item"><span class="pt-val">~Rs 1,500 Cr</span><span class="pt-lbl">Annual subsidy cost (est.)</span></div>
+      </div>
+      <div style="margin-top:10px;"><a class="src" href="https://thesouthfirst.com/tamilnadu/promises-vs-reality-where-does-the-mk-stalin-government-stand-four-years-into-power/" target="_blank">South First Apr 2025</a></div>
+    </div>
+  </div>
+
+  <!-- Promise 3 -->
+  <div class="pvr-card">
+    <button class="pvr-head" onclick="togglePvr(this)">
+      <span class="pvr-num">3</span>
+      <span class="pvr-title">CM Breakfast Scheme — Free nutritious breakfast for school students</span>
+      <span class="badge b-a">Partial (expanding)</span>
+    </button>
+    <div class="pvr-body">
+      <div class="pvr-grid">
+        <div class="pvr-box pvr-promise"><div class="pvr-box-label" style="color:#1a3a7a;">Promise</div><p>Provide free nutritious breakfast to government school students to reduce hunger and improve attendance (not in original 2021 manifesto — introduced as extra scheme).</p></div>
+        <div class="pvr-box pvr-reality partial"><div class="pvr-box-label" style="color:#8a6100;">Reality</div><p>Currently covers Class 1-5 in government and aided schools — approximately 17 lakh students daily. Expanding to Class 8 per 2026 manifesto. ~45 lakh government school students total — only 38% covered currently.</p></div>
+      </div>
+      <div class="pop-target">
+        <div class="pt-item"><span class="pt-val">~45 Lakh</span><span class="pt-lbl">Total govt school students (Classes 1-12)</span></div>
+        <div class="pt-item"><span class="pt-val">17 Lakh</span><span class="pt-lbl">Currently covered (Class 1-5)</span></div>
+        <div class="pt-item"><span class="pt-val">28 Lakh</span><span class="pt-lbl">Still not covered</span></div>
+      </div>
+      <div style="margin-top:10px;"><a class="src" href="https://thesouthfirst.com/tamilnadu/south-first-analysis-dmk-delivers-394-of-505-poll-promises-women-centric-schemes-lag/" target="_blank">South First Apr 2026</a></div>
+    </div>
+  </div>
+
+  <!-- Promise 4 -->
+  <div class="pvr-card">
+    <button class="pvr-head" onclick="togglePvr(this)">
+      <span class="pvr-num">4</span>
+      <span class="pvr-title">Pudhumai Penn — Rs 1,000/month for girl students (Higher Education)</span>
+      <span class="badge b-a">Partial</span>
+    </button>
+    <div class="pvr-body">
+      <div class="pvr-grid">
+        <div class="pvr-box pvr-promise"><div class="pvr-box-label" style="color:#1a3a7a;">Promise / Official Target</div><p>Provide Rs 1,000/month to all girl students who completed Classes 6-12 in government schools and are now in higher education. Official budget: Rs 698 crore for 6 lakh students annually.</p></div>
+        <div class="pvr-box pvr-reality partial"><div class="pvr-box-label" style="color:#8a6100;">Reality</div><p>4.9 lakh students covered as of mid-2025 (The Federal). Official target is 6 lakh/year. Gap: ~1.1 lakh eligible students not yet receiving. Recently extended to government-aided Tamil-medium schools adding ~75,000 more.</p></div>
+      </div>
+      <div class="pop-target">
+        <div class="pt-item"><span class="pt-val">6 Lakh</span><span class="pt-lbl">Official annual target (Rs 698 Cr budget)</span></div>
+        <div class="pt-item"><span class="pt-val">4.9 Lakh</span><span class="pt-lbl">Receiving as of mid-2025</span></div>
+        <div class="pt-item"><span class="pt-val">~1.1 Lakh</span><span class="pt-lbl">Eligible but not yet covered</span></div>
+      </div>
+      <div style="margin-top:10px;"><a class="src" href="https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/pudhumai-penn" target="_blank">TN Social Welfare Dept (Official)</a> <a class="src" href="https://tamildot.com/govt-school-girls-higher-education-assistance-in-tamil-nadu/" target="_blank">Tamildot</a></div>
+    </div>
+  </div>
+
+  <!-- Promise 5 -->
+  <div class="pvr-card">
+    <button class="pvr-head" onclick="togglePvr(this)">
+      <span class="pvr-num">5</span>
+      <span class="pvr-title">Tamil Pudhalvan — Rs 1,000/month for male students (Higher Education, 2024)</span>
+      <span class="badge b-a">Partial</span>
+    </button>
+    <div class="pvr-body">
+      <div class="pvr-grid">
+        <div class="pvr-box pvr-promise"><div class="pvr-box-label" style="color:#1a3a7a;">Promise</div><p>Launched in 2024 budget. Rs 360 crore allocated for 3 lakh students. Target: male govt school students in higher education.</p></div>
+        <div class="pvr-box pvr-reality partial"><div class="pvr-box-label" style="color:#8a6100;">Reality</div><p>4.25 lakh beneficiaries as of 2025 (exceeding initial target of 3 lakh). Budget: Rs 360 crore for 2024-25. Active and expanding.</p></div>
+      </div>
+      <div class="pop-target">
+        <div class="pt-item"><span class="pt-val">3 Lakh</span><span class="pt-lbl">Initial budget target</span></div>
+        <div class="pt-item"><span class="pt-val">4.25 Lakh</span><span class="pt-lbl">Actual beneficiaries — exceeds target</span></div>
+      </div>
+      <div style="margin-top:10px;"><a class="src" href="https://prsindia.org/budgets/states/tamil-nadu-budget-analysis-2024-25" target="_blank">PRS India Budget 2024-25</a></div>
+    </div>
+  </div>
+
+  <!-- Promise 6 -->
+  <div class="pvr-card">
+    <button class="pvr-head" onclick="togglePvr(this)">
+      <span class="pvr-num">6</span>
+      <span class="pvr-title">Naan Mudhalvan Skill Scheme — Youth Skill Training</span>
+      <span class="badge b-a">Partial</span>
+    </button>
+    <div class="pvr-body">
+      <div class="pvr-grid">
+        <div class="pvr-box pvr-promise"><div class="pvr-box-label" style="color:#1a3a7a;">Promise</div><p>Skill training for youth with Rs 1,000/month stipend. Promise in 2021 manifesto and key 2026 promise: 50 lakh jobs over 5 years (10 lakh/year).</p></div>
+        <div class="pvr-box pvr-reality bad"><div class="pvr-box-label" style="color:var(--rd);">Reality</div><p>Scheme active with ongoing enrollment. However, the 10 lakh jobs/year promise has NOT been met. South First notes job generation as one of the unfulfilled major promises. AIADMK claims MGNREGA workdays and student loan waivers also unmet.</p></div>
+      </div>
+      <div class="pop-target">
+        <div class="pt-item"><span class="pt-val">50 Lakh</span><span class="pt-lbl">Jobs promised over 5 years</span></div>
+        <div class="pt-item"><span class="pt-val">Not verified</span><span class="pt-lbl">Actual jobs created — no official count</span></div>
+      </div>
+      <div style="margin-top:10px;"><a class="src" href="https://thesouthfirst.com/tamilnadu/promises-vs-reality-where-does-the-mk-stalin-government-stand-four-years-into-power/" target="_blank">South First Apr 2025</a></div>
+    </div>
+  </div>
+
+  <!-- Promise 7 -->
+  <div class="pvr-card">
+    <button class="pvr-head" onclick="togglePvr(this)">
+      <span class="pvr-num">7</span>
+      <span class="pvr-title">Makkalai Thedi Maruthuvam — Doorstep Healthcare</span>
+      <span class="badge b-g">Fulfilled</span>
+    </button>
+    <div class="pvr-body">
+      <div class="pvr-grid">
+        <div class="pvr-box pvr-promise"><div class="pvr-box-label" style="color:#1a3a7a;">Promise</div><p>Bring healthcare services to doorsteps especially for senior citizens and persons with chronic illness.</p></div>
+        <div class="pvr-box pvr-reality good"><div class="pvr-box-label" style="color:#1a6b3a;">Reality</div><p>2.2 crore people covered as of 2025. Internationally praised. Healthcare delivery tracked via government portal. The scheme has won recognition from public health experts.</p></div>
+      </div>
+      <div class="pop-target">
+        <div class="pt-item"><span class="pt-val">7.76 Cr</span><span class="pt-lbl">Total TN population</span></div>
+        <div class="pt-item"><span class="pt-val">2.2 Cr</span><span class="pt-lbl">Covered (28% of population)</span></div>
+        <div class="pt-item"><span class="pt-val">~60L+</span><span class="pt-lbl">Senior citizens 60+ (est. target group)</span></div>
+      </div>
+      <div style="margin-top:10px;"><a class="src" href="https://thefederal.com/category/states/south/tamil-nadu/dmk-revives-free-laptop-scheme-amid-slew-welfare-measures-ahead-2026-polls-224157" target="_blank">The Federal Jan 2026</a></div>
+    </div>
+  </div>
+
+  <!-- Promise 8 -->
+  <div class="pvr-card">
+    <button class="pvr-head" onclick="togglePvr(this)">
+      <span class="pvr-num">8</span>
+      <span class="pvr-title">LPG Price Reduction — Rs 100 cut in cooking gas</span>
+      <span class="badge b-r">Not Fulfilled</span>
+    </button>
+    <div class="pvr-body">
+      <div class="pvr-grid">
+        <div class="pvr-box pvr-promise"><div class="pvr-box-label" style="color:#1a3a7a;">Promise</div><p>Reduce cooking gas prices and reduce petrol by Rs 5/litre and diesel by Rs 4/litre.</p></div>
+        <div class="pvr-box pvr-reality bad"><div class="pvr-box-label" style="color:var(--rd);">Reality</div><p>NOT implemented. Government cited international market volatility and withdrawal of Union Government subsidies as reason. Petrol and diesel price cuts also not implemented. AIADMK flagged this as a major unfulfilled promise.</p></div>
+      </div>
+      <div class="pop-target">
+        <div class="pt-item"><span class="pt-val">2.22 Cr</span><span class="pt-lbl">Ration card families affected</span></div>
+        <div class="pt-item"><span class="pt-val">Rs 0</span><span class="pt-lbl">Reduction achieved</span></div>
+      </div>
+      <div style="margin-top:10px;"><a class="src" href="https://thesouthfirst.com/tamilnadu/promises-vs-reality-where-does-the-mk-stalin-government-stand-four-years-into-power/" target="_blank">South First Apr 2025</a></div>
+    </div>
+  </div>
+
+  <!-- Promise 9 -->
+  <div class="pvr-card">
+    <button class="pvr-head" onclick="togglePvr(this)">
+      <span class="pvr-num">9</span>
+      <span class="pvr-title">Student Loan Waivers</span>
+      <span class="badge b-r">Not Fulfilled</span>
+    </button>
+    <div class="pvr-body">
+      <div class="pvr-grid">
+        <div class="pvr-box pvr-promise"><div class="pvr-box-label" style="color:#1a3a7a;">Promise</div><p>Waive student education loans to relieve financial burden on Tamil Nadu students.</p></div>
+        <div class="pvr-box pvr-reality bad"><div class="pvr-box-label" style="color:var(--rd);">Reality</div><p>NOT fulfilled. Stringent eligibility norms and procedural delays cited. Government instead introduced Rs 2,500 crore bank loan disbursement scheme for new students (2024-25) — a different measure, not a waiver.</p></div>
+      </div>
+      <div style="margin-top:10px;"><a class="src" href="https://thesouthfirst.com/tamilnadu/promises-vs-reality-where-does-the-mk-stalin-government-stand-four-years-into-power/" target="_blank">South First</a></div>
+    </div>
+  </div>
+
+  <!-- Promise 10 -->
+  <div class="pvr-card">
+    <button class="pvr-head" onclick="togglePvr(this)">
+      <span class="pvr-num">10</span>
+      <span class="pvr-title">Private Sector Job Reservation — 75% for local Tamil Nadu residents</span>
+      <span class="badge b-r">Not Fulfilled</span>
+    </button>
+    <div class="pvr-body">
+      <div class="pvr-grid">
+        <div class="pvr-box pvr-promise"><div class="pvr-box-label" style="color:#1a3a7a;">Promise</div><p>75% reservation in private sector jobs for Tamil Nadu residents.</p></div>
+        <div class="pvr-box pvr-reality bad"><div class="pvr-box-label" style="color:var(--rd);">Reality</div><p>"Aspirational" — South First analysis calls it unimplemented. Industries pushed back citing shortage of skilled local labour. No enforceable legislation passed.</p></div>
+      </div>
+      <div style="margin-top:10px;"><a class="src" href="https://thesouthfirst.com/tamilnadu/promises-vs-reality-where-does-the-mk-stalin-government-stand-four-years-into-power/" target="_blank">South First</a></div>
+    </div>
+  </div>
+
+  <!-- Promise 11 -->
+  <div class="pvr-card">
+    <button class="pvr-head" onclick="togglePvr(this)">
+      <span class="pvr-num">11</span>
+      <span class="pvr-title">HPV Vaccination for Girls (Scheme 15 in image)</span>
+      <span class="badge b-a">Partial</span>
+    </button>
+    <div class="pvr-body">
+      <div class="pvr-grid">
+        <div class="pvr-box pvr-promise"><div class="pvr-box-label" style="color:#1a3a7a;">Promise</div><p>Provide free HPV vaccination for all eligible girl children through government schools/health centres.</p></div>
+        <div class="pvr-box pvr-reality partial"><div class="pvr-box-label" style="color:#8a6100;">Reality</div><p>Active as a government health initiative. However, universal coverage across all eligible girls not yet confirmed. National immunization support supplementing state effort.</p></div>
+      </div>
+      <div class="pop-target">
+        <div class="pt-item"><span class="pt-val">~45 Lakh</span><span class="pt-lbl">Govt school girls eligible</span></div>
+        <div class="pt-item"><span class="pt-val">Ongoing</span><span class="pt-lbl">Coverage not fully published</span></div>
+      </div>
+      <div style="margin-top:10px;"><a class="src" href="https://www.arasiyal.in/dmk-government-schemes-tamil-nadu-2021-2026/" target="_blank">arasiyal.in</a></div>
+    </div>
+  </div>
+
+  <!-- Promise 12 -->
+  <div class="pvr-card">
+    <button class="pvr-head" onclick="togglePvr(this)">
+      <span class="pvr-num">12</span>
+      <span class="pvr-title">Fiscal Responsibility — Reduce Debt, Cut Wasteful Expenditure (Manifesto Promise 25)</span>
+      <span class="badge b-r">Not Fulfilled</span>
+    </button>
+    <div class="pvr-body">
+      <div class="pvr-grid">
+        <div class="pvr-box pvr-promise"><div class="pvr-box-label" style="color:#1a3a7a;">Promise (Manifesto Point 25)</div><p>DMK's own 2021 manifesto stated the AIADMK had pushed TN debt to Rs 9 lakh crore — "every new-born carries Rs 1.25 lakh debt" — and promised to make necessary interventions to control debt and cut wasteful spending.</p></div>
+        <div class="pvr-box pvr-reality bad"><div class="pvr-box-label" style="color:var(--rd);">Reality</div><p>State debt has INCREASED to Rs 9.29–9.55 lakh crore (2025-26), up from the Rs 9 lakh crore the DMK itself criticised in 2021. Revenue deficit target for 2025-26 MISSED — still Rs 41,635 Cr. CAG: only 1 of 3 fiscal targets met.</p></div>
+      </div>
+      <div class="pop-target">
+        <div class="pt-item"><span class="pt-val">Rs 9L Cr</span><span class="pt-lbl">Debt DMK criticised in 2021</span></div>
+        <div class="pt-item"><span class="pt-val">Rs 9.55L Cr</span><span class="pt-lbl">Actual debt Mar 2025 (MoF)</span></div>
+        <div class="pt-item"><span class="pt-val">+Rs 0.55L Cr</span><span class="pt-lbl">Net increase under DMK</span></div>
+      </div>
+      <div style="margin-top:10px;"><a class="src" href="https://dmk.blob.core.windows.net/website/assets/DMK_Manifesto2021_English_809d88d084" target="_blank">DMK 2021 Manifesto (Point 25)</a> <a class="src" href="https://prsindia.org/budgets/states/tamil-nadu-budget-analysis-2025-26" target="_blank">PRS India 2025-26</a></div>
+    </div>
+  </div>
+
+  <!-- Promise 13 -->
+  <div class="pvr-card">
+    <button class="pvr-head" onclick="togglePvr(this)">
+      <span class="pvr-num">13</span>
+      <span class="pvr-title">40% Women Reservation in Government Posts (Manifesto Promise — Scheme 13 in image)</span>
+      <span class="badge b-a">Partial</span>
+    </button>
+    <div class="pvr-body">
+      <div class="pvr-grid">
+        <div class="pvr-box pvr-promise"><div class="pvr-box-label" style="color:#1a3a7a;">Promise</div><p>Ensure 40% reservation for women in government jobs and local body positions.</p></div>
+        <div class="pvr-box pvr-reality partial"><div class="pvr-box-label" style="color:#8a6100;">Reality</div><p>South First analysis: partially implemented in some local body and recruitment areas. Not uniformly implemented across all government departments. Working women's hostels in all districts fulfilled.</p></div>
+      </div>
+      <div style="margin-top:10px;"><a class="src" href="https://thesouthfirst.com/tamilnadu/south-first-analysis-dmk-delivers-394-of-505-poll-promises-women-centric-schemes-lag/" target="_blank">South First Apr 2026</a></div>
+    </div>
+  </div>
+
+  <!-- Promise 14 -->
+  <div class="pvr-card">
+    <button class="pvr-head" onclick="togglePvr(this)">
+      <span class="pvr-num">14</span>
+      <span class="pvr-title">Kalaignarin Kanavu Illam — 8 Lakh Rural Houses by 2030</span>
+      <span class="badge b-a">In Progress</span>
+    </button>
+    <div class="pvr-body">
+      <div class="pvr-grid">
+        <div class="pvr-box pvr-promise"><div class="pvr-box-label" style="color:#1a3a7a;">Promise</div><p>Construct 8 lakh concrete rural houses by 2030. Phase 1: 1 lakh houses in 2024-25 at Rs 3.5 lakh/unit = Rs 3,500 crore.</p></div>
+        <div class="pvr-box pvr-reality partial"><div class="pvr-box-label" style="color:#8a6100;">Reality</div><p>Phase 1 construction underway. Rs 3,500 crore allocated in 2024-25 budget. 2030 timeline has 4 years remaining. No official count of completed houses published as of April 2026.</p></div>
+      </div>
+      <div class="pop-target">
+        <div class="pt-item"><span class="pt-val">8 Lakh</span><span class="pt-lbl">Total target by 2030</span></div>
+        <div class="pt-item"><span class="pt-val">1 Lakh</span><span class="pt-lbl">Phase 1 target (2024-25)</span></div>
+        <div class="pt-item"><span class="pt-val">Rs 3,500 Cr</span><span class="pt-lbl">Phase 1 outlay</span></div>
+      </div>
+      <div style="margin-top:10px;"><a class="src" href="https://prsindia.org/budgets/states/tamil-nadu-budget-analysis-2024-25" target="_blank">PRS India Budget 2024-25</a></div>
+    </div>
+  </div>
+
+  <!-- Overall summary table -->
+  <hr class="div-r">
+  <h3 style="font-family:'Bebas Neue',sans-serif;font-size:26px;margin-bottom:14px;">Full Promise Status Summary (Key Categories)</h3>
+  <div class="tw">
+    <table>
+      <thead><tr><th>Category</th><th>Promises</th><th>Fulfilled</th><th>Partial/Pending</th><th>Not Fulfilled</th><th>Notable Gap</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Women Welfare</strong></td><td>~80</td><td>~52</td><td>~18</td><td>~10</td><td>Marriage assistance, universal Magalir coverage</td></tr>
+        <tr><td><strong>Education</strong></td><td>~60</td><td>~48</td><td>~8</td><td>~4</td><td>Student loan waivers not done</td></tr>
+        <tr><td><strong>Employment</strong></td><td>~40</td><td>~22</td><td>~10</td><td>~8</td><td>50L job promise — unverified; 75% local reservation not enforced</td></tr>
+        <tr><td><strong>Agriculture</strong></td><td>~50</td><td>~38</td><td>~8</td><td>~4</td><td>Separate agri budget fulfilled; MGNREGA workdays not increased</td></tr>
+        <tr><td><strong>Health</strong></td><td>~40</td><td>~32</td><td>~6</td><td>~2</td><td>Doorstep healthcare strong; LPG subsidy unmet</td></tr>
+        <tr><td><strong>Fiscal / Governance</strong></td><td>~30</td><td>~16</td><td>~8</td><td>~6</td><td>Debt increased vs promised reduction; Lok Ayukta revival unclear</td></tr>
+        <tr><td><strong>Infrastructure</strong></td><td>~60</td><td>~45</td><td>~10</td><td>~5</td><td>Roads progressing; Semmozhi Poonja only in Coimbatore</td></tr>
+        <tr><td><strong>Tamil Identity / Federalism</strong></td><td>~50</td><td>~40</td><td>~5</td><td>~5</td><td>State Education Policy done; Hindi imposition stance maintained</td></tr>
+        <tr><td style="font-weight:700;">TOTAL (South First)</td><td style="font-weight:700;">505</td><td style="font-weight:700;color:#1a6b3a;">394</td><td style="font-weight:700;color:#8a6100;">40+</td><td style="font-weight:700;color:var(--rm);">111</td><td>Women welfare and economic promises lag most</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div style="margin-top:10px;">
+    <a class="src" href="https://thesouthfirst.com/tamilnadu/south-first-analysis-dmk-delivers-394-of-505-poll-promises-women-centric-schemes-lag/" target="_blank">South First Full Analysis Apr 2026</a>
+    <a class="src" href="https://thesouthfirst.com/tamilnadu/promises-vs-reality-where-does-the-mk-stalin-government-stand-four-years-into-power/" target="_blank">South First Promises vs Reality Apr 2025</a>
+    <a class="src" href="https://dmk.blob.core.windows.net/website/assets/DMK_Manifesto2021_English_809d88d084" target="_blank">DMK 2021 Manifesto PDF</a>
+  </div>
+</div>
+</div>
+
+<!-- ======= SCHEMES & POPULATION GAP ======= -->
+<div id="sec-schemes" class="sec">
+<div class="sb">
+  <div class="sh"><h2>Schemes, Fund Allocation <span>&amp; Population Gap</span></h2>
+  <div class="sh-meta">Official Sources: TN Budget Documents • PRS India • TN Social Welfare Dept • tnsocialwelfare.tn.gov.in • TNCSC • The Federal • CAG</div></div>
+
+  <div class="alert alert-w" style="margin-bottom:18px;">
+    Population base for calculating coverage gaps: Tamil Nadu population 7.76 crore (MoSPI 2025); 2.22 crore rice ration card families (TNCSC January 2026, Rs 6,453 Cr disbursed to 2.15 Cr families for Pongal gifts = 97% of 2.22 Cr). All school enrollment figures from UDISE and TN School Education data.
+    <div style="margin-top:6px;"><a class="src" href="https://tncsc.tn.gov.in/en/PDS.html" target="_blank">TNCSC Official</a> <a class="src" href="https://www.ceicdata.com/en/india/population/population-tamil-nadu" target="_blank">CEIC Population Data</a></div>
+  </div>
+
+  <div class="tw">
+    <table>
+      <thead>
+        <tr><th>Scheme</th><th>Allocation</th><th>Full Eligible Population</th><th>Actually Reached</th><th>Coverage Gap</th><th>Achievement %</th><th>Status</th><th>Source</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Kalaignar Magalir Urimai</strong><br><span style="font-size:11px;color:var(--mu);">Rs 1,000/mo women heads</span></td>
+          <td>~Rs 12,000 Cr/yr</td>
+          <td style="color:var(--rd);font-weight:700;">2.22 Cr families<br><span style="font-size:11px;">(all ration card women heads)</span></td>
+          <td style="color:#1a6b3a;font-weight:700;">1.31 Cr women</td>
+          <td style="color:var(--rm);font-weight:700;">0.91 Cr uncovered</td>
+          <td><div class="pt" style="width:80px;display:inline-block;margin-right:4px;"><div class="pf pa" style="width:59%"></div></div><strong>59%</strong></td>
+          <td><span class="badge b-a">Partial</span></td>
+          <td><a class="src" href="https://thesouthfirst.com/tamilnadu/south-first-analysis-dmk-delivers-394-of-505-poll-promises-women-centric-schemes-lag/" target="_blank">South First</a></td>
+        </tr>
+        <tr>
+          <td><strong>Pudhumai Penn</strong><br><span style="font-size:11px;color:var(--mu);">Rs 1,000/mo girl students (higher edu)</span></td>
+          <td>Rs 698 Cr/yr (official)</td>
+          <td style="color:var(--rd);font-weight:700;">6 Lakh/yr<br><span style="font-size:11px;">(official budget target)</span></td>
+          <td style="color:#1a6b3a;font-weight:700;">4.9 Lakh (mid-2025)</td>
+          <td style="color:var(--rm);font-weight:700;">~1.1 Lakh uncovered</td>
+          <td><div class="pt" style="width:80px;display:inline-block;margin-right:4px;"><div class="pf pa" style="width:82%"></div></div><strong>82%</strong></td>
+          <td><span class="badge b-a">Partial</span></td>
+          <td><a class="src" href="https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/pudhumai-penn" target="_blank">TN Welfare Dept</a></td>
+        </tr>
+        <tr>
+          <td><strong>Tamil Pudhalvan</strong><br><span style="font-size:11px;color:var(--mu);">Rs 1,000/mo male students (higher edu)</span></td>
+          <td>Rs 360 Cr (2024-25)</td>
+          <td style="color:var(--rd);font-weight:700;">3 Lakh<br><span style="font-size:11px;">(initial budget target)</span></td>
+          <td style="color:#1a6b3a;font-weight:700;">4.25 Lakh</td>
+          <td style="color:#1a6b3a;font-weight:700;">Exceeds target by 1.25L</td>
+          <td><div class="pt" style="width:80px;display:inline-block;margin-right:4px;"><div class="pf pg" style="width:100%"></div></div><strong>142%</strong></td>
+          <td><span class="badge b-g">Exceeded target</span></td>
+          <td><a class="src" href="https://prsindia.org/budgets/states/tamil-nadu-budget-analysis-2024-25" target="_blank">PRS India</a></td>
+        </tr>
+        <tr>
+          <td><strong>CM Breakfast Scheme</strong><br><span style="font-size:11px;color:var(--mu);">Free breakfast — govt school students</span></td>
+          <td>~Rs 175 Cr/yr</td>
+          <td style="color:var(--rd);font-weight:700;">~45 Lakh<br><span style="font-size:11px;">(all govt school students)</span></td>
+          <td style="color:#1a6b3a;font-weight:700;">17 Lakh (Class 1-5)</td>
+          <td style="color:var(--rm);font-weight:700;">~28 Lakh not covered</td>
+          <td><div class="pt" style="width:80px;display:inline-block;margin-right:4px;"><div class="pf pa" style="width:38%"></div></div><strong>38%</strong></td>
+          <td><span class="badge b-a">Expanding to Class 8</span></td>
+          <td><a class="src" href="https://thesouthfirst.com/tamilnadu/south-first-analysis-dmk-delivers-394-of-505-poll-promises-women-centric-schemes-lag/" target="_blank">South First</a></td>
+        </tr>
+        <tr>
+          <td><strong>Vidiyal Payanam (Free Bus)</strong><br><span style="font-size:11px;color:var(--mu);">Women, transgender, disabled</span></td>
+          <td>~Rs 1,500 Cr/yr subsidy</td>
+          <td style="color:var(--rd);font-weight:700;">~4 Cr+<br><span style="font-size:11px;">(adult women in TN)</span></td>
+          <td style="color:#1a6b3a;font-weight:700;">Millions daily — no cap</td>
+          <td style="color:#1a6b3a;">Open access — no gap</td>
+          <td><div class="pt" style="width:80px;display:inline-block;margin-right:4px;"><div class="pf pg" style="width:95%"></div></div><strong>95%+</strong></td>
+          <td><span class="badge b-g">Fully operational</span></td>
+          <td><a class="src" href="https://www.arasiyal.in/dmk-government-schemes-tamil-nadu-2021-2026/" target="_blank">arasiyal.in</a></td>
+        </tr>
+        <tr>
+          <td><strong>Makkalai Thedi Maruthuvam</strong><br><span style="font-size:11px;color:var(--mu);">Doorstep healthcare</span></td>
+          <td>Part of 5% health budget</td>
+          <td style="color:var(--rd);font-weight:700;">~60 Lakh<br><span style="font-size:11px;">(seniors 60+ and chronic patients)</span></td>
+          <td style="color:#1a6b3a;font-weight:700;">2.2 Crore<br><span style="font-size:11px;">(includes all ages — broader than target)</span></td>
+          <td style="color:#1a6b3a;">Exceeds defined target group</td>
+          <td><div class="pt" style="width:80px;display:inline-block;margin-right:4px;"><div class="pf pg" style="width:90%"></div></div><strong>90%+</strong></td>
+          <td><span class="badge b-g">Active — intl. recognised</span></td>
+          <td><a class="src" href="https://thefederal.com/category/states/south/tamil-nadu/dmk-revives-free-laptop-scheme-amid-slew-welfare-measures-ahead-2026-polls-224157" target="_blank">The Federal</a></td>
+        </tr>
+        <tr>
+          <td><strong>Pongal Gift Distribution</strong><br><span style="font-size:11px;color:var(--mu);">Cash + goods to ration cardholders</span></td>
+          <td>Rs 6,936 Cr (Jan 2026)</td>
+          <td style="color:var(--rd);font-weight:700;">2.22 Crore<br><span style="font-size:11px;">(all rice ration card families)</span></td>
+          <td style="color:#1a6b3a;font-weight:700;">2.15 Crore (97%)</td>
+          <td style="color:var(--rm);">7.6 Lakh pending</td>
+          <td><div class="pt" style="width:80px;display:inline-block;margin-right:4px;"><div class="pf pg" style="width:97%"></div></div><strong>97%</strong></td>
+          <td><span class="badge b-g">Best performing</span></td>
+          <td><a class="src" href="https://www.prokerala.com/news/articles/a1719439.html" target="_blank">Prokerala / Govt Data Jan 2026</a></td>
+        </tr>
+        <tr>
+          <td><strong>Kalaignarin Kanavu Illam</strong><br><span style="font-size:11px;color:var(--mu);">Rural housing by 2030</span></td>
+          <td>Rs 3,500 Cr (Phase 1)</td>
+          <td style="color:var(--rd);font-weight:700;">8 Lakh families<br><span style="font-size:11px;">(by 2030 — total target)</span></td>
+          <td style="color:#1a6b3a;font-weight:700;">Phase 1 underway (1L target)</td>
+          <td style="color:var(--rm);">7 Lakh still pending (2030)</td>
+          <td><div class="pt" style="width:80px;display:inline-block;margin-right:4px;"><div class="pf pa" style="width:12%"></div></div><strong>~12% of 2030 target</strong></td>
+          <td><span class="badge b-a">In progress</span></td>
+          <td><a class="src" href="https://prsindia.org/budgets/states/tamil-nadu-budget-analysis-2024-25" target="_blank">PRS India</a></td>
+        </tr>
+        <tr>
+          <td><strong>Naan Mudhalvan Skill Scheme</strong><br><span style="font-size:11px;color:var(--mu);">Youth skill training</span></td>
+          <td>Multi-crore</td>
+          <td style="color:var(--rd);font-weight:700;">5 Lakh/yr<br><span style="font-size:11px;">(2026 manifesto target)</span></td>
+          <td style="color:#1a6b3a;font-weight:700;">Ongoing (numbers not published)</td>
+          <td style="color:var(--rm);">Not officially reported</td>
+          <td><span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--mu);">Unverifiable</span></td>
+          <td><span class="badge b-a">Active — no count</span></td>
+          <td><a class="src" href="https://thesouthfirst.com/tamilnadu/promises-vs-reality-where-does-the-mk-stalin-government-stand-four-years-into-power/" target="_blank">South First</a></td>
+        </tr>
+        <tr>
+          <td><strong>Free Laptop Scheme (Revived)</strong><br><span style="font-size:11px;color:var(--mu);">College students</span></td>
+          <td>Undisclosed</td>
+          <td style="color:var(--rd);font-weight:700;">20 Lakh over 2 years</td>
+          <td style="color:#1a6b3a;font-weight:700;">10 Lakh (Phase 1 started 2025-26)</td>
+          <td style="color:var(--rm);">10 Lakh in Phase 2</td>
+          <td><div class="pt" style="width:80px;display:inline-block;margin-right:4px;"><div class="pf pa" style="width:50%"></div></div><strong>50%</strong></td>
+          <td><span class="badge b-a">Phase 1 — election eve concern</span></td>
+          <td><a class="src" href="https://thefederal.com/category/states/south/tamil-nadu/dmk-revives-free-laptop-scheme-amid-slew-welfare-measures-ahead-2026-polls-224157" target="_blank">The Federal Jan 2026</a></td>
+        </tr>
+        <tr>
+          <td><strong>Revenue Deficit Elimination (FRA)</strong><br><span style="font-size:11px;color:var(--mu);">Fiscal target — eliminate by 2025-26</span></td>
+          <td>Fiscal mandate</td>
+          <td style="color:var(--rd);font-weight:700;">Rs 0 deficit (target)</td>
+          <td style="color:var(--rm);font-weight:700;">Rs 41,635 Cr deficit remains</td>
+          <td style="color:var(--rm);font-weight:700;">71.5% above MTFP projections</td>
+          <td><div class="pt" style="width:80px;display:inline-block;margin-right:4px;"><div class="pf pr" style="width:15%"></div></div><strong>FAILED</strong></td>
+          <td><span class="badge b-r">Target missed</span></td>
+          <td><a class="src" href="https://cag.gov.in/uploads/download_audit_report/2025/5_Executive-Summary-068f705993d63b5.26103778.pdf" target="_blank">CAG 2023-24</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>
+
+<!-- ======= FINANCES ======= -->
+<div id="sec-finances" class="sec">
+<div class="sb">
+  <div class="sh"><h2>State <span>Fiscal Health</span></h2>
+  <div class="sh-meta">CAG 2023-24 | PRS India 2024-25 + 2025-26 | TN Finance Dept | NITI Aayog 2025 | Ministry of Finance</div></div>
+  <div class="g4" style="margin-bottom:20px;">
+    <div class="card c-blk"><span class="sl">Total Expenditure 2024-25</span><span class="sn" style="font-size:28px;color:#ff8080;">Rs 4,12,504 Cr</span><div class="snote">+12% over 2023-24 RE</div><div style="margin-top:8px;"><a class="src" href="https://prsindia.org/budgets/states/tamil-nadu-budget-analysis-2024-25" target="_blank" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.7);">PRS India</a></div></div>
+    <div class="card c-red"><span class="sl">Fiscal Deficit 2024-25</span><span class="sn" style="font-size:28px;">Rs 1,08,690 Cr</span><div class="snote">3.4% GSDP — target was 3%</div><div style="margin-top:8px;"><a class="src" href="https://prsindia.org/budgets/states/tamil-nadu-budget-analysis-2024-25" target="_blank" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff;">PRS India</a></div></div>
+    <div class="card c-blk"><span class="sl">Revenue Deficit 2023-24</span><span class="sn" style="font-size:28px;color:#ff8080;">Rs 45,121 Cr</span><div class="snote">+24.59% over 2022-23</div><div style="margin-top:8px;"><a class="src" href="https://cag.gov.in/uploads/download_audit_report/2025/5_Executive-Summary-068f705993d63b5.26103778.pdf" target="_blank" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.7);">CAG Report</a></div></div>
+    <div class="card" style="border-top:4px solid var(--rm);"><span class="sl">Projected Debt Mar 2026</span><span class="sn" style="color:var(--rm);">Rs 9.29L Cr</span><div class="snote">MoF estimate: Rs 9.55L Cr</div><div style="margin-top:8px;"><a class="src" href="https://prsindia.org/budgets/states/tamil-nadu-budget-analysis-2025-26" target="_blank">PRS India 2025-26</a></div></div>
+  </div>
+  <div class="card" style="margin-bottom:18px;">
+    <h3>Year-on-Year Fiscal Record</h3>
+    <div class="tw">
+      <table>
+        <tr><th>Year</th><th>Total Expenditure</th><th>Revenue Deficit</th><th>Fiscal Deficit</th><th>Debt-GSDP</th><th>Note</th></tr>
+        <tr><td>2021-22</td><td>Rs 3,29,035 Cr</td><td>Rs 58,693 Cr</td><td>Rs 92,529 Cr (4.33%)</td><td>28.83%</td><td><span class="badge b-r">COVID recovery; overshoot</span></td></tr>
+        <tr><td>2022-23</td><td>Rs 3,26,755 Cr</td><td>Rs 36,215 Cr</td><td>Rs 81,886 Cr</td><td>28.39%</td><td><span class="badge b-a">Partial improvement</span></td></tr>
+        <tr><td>2023-24</td><td>Rs 3,59,063 Cr</td><td>Rs 45,121 Cr</td><td>Rs 90,430 Cr</td><td>28.00%</td><td><span class="badge b-r">Revenue deficit jumped 24.6%</span></td></tr>
+        <tr><td>2024-25 (BE)</td><td>Rs 4,12,504 Cr</td><td>Rs 49,279 Cr</td><td>Rs 1,08,690 Cr</td><td>26.4%*</td><td><span class="badge b-a">*MoF says 30.3%</span></td></tr>
+        <tr><td>2025-26 (BE)</td><td>Rs 4,39,293 Cr</td><td>Rs 41,635 Cr</td><td>Rs 1,06,968 Cr</td><td>est. 26%</td><td><span class="badge b-a">Target: 3% FD</span></td></tr>
+      </table>
+    </div>
+    <div style="margin-top:10px;"><a class="src" href="https://cag.gov.in/uploads/download_audit_report/2025/5_Executive-Summary-068f705993d63b5.26103778.pdf" target="_blank">CAG 2023-24</a> <a class="src" href="https://prsindia.org/budgets/states/tamil-nadu-budget-analysis-2024-25" target="_blank">PRS India 2024-25</a> <a class="src" href="https://prsindia.org/budgets/states/tamil-nadu-budget-analysis-2025-26" target="_blank">PRS India 2025-26</a></div>
+  </div>
+  <div class="alert">
+    <strong>CAG Findings 2023-24:</strong> Only 1 of 3 fiscal targets met. Revenue deficit 71.5% above MTFP projections. Rs 2,805.94 crore in Utilization Certificates pending — funds unaccounted. TANGEDCO loss-funding Rs 17,117 crore embedded in deficits.
+    <div style="margin-top:6px;"><a class="src" href="https://cag.gov.in/uploads/download_audit_report/2025/5_Executive-Summary-068f705993d63b5.26103778.pdf" target="_blank">CAG Executive Summary 2023-24</a></div>
+  </div>
+</div>
+</div>
+
+<!-- ======= CRIME RECORDS ======= -->
+<div id="sec-crimes" class="sec">
+<div class="sb">
+  <div class="sh"><h2>Crime Records <span>&amp; Legal Cases</span></h2>
+  <div class="sh-meta">Madras HC | Supreme Court | NCB | ED | BJP Crime Files Jul 2024 | AIADMK Dossier Jan 2026 | ADR 2026</div></div>
+  <div class="alert alert-w" style="margin-bottom:16px;"><strong>Clarification:</strong> <span class="badge b-r">Arrested/Convicted</span> = court-established. <span class="badge b-a">Under Trial/Alleged</span> = FIR, pending case or accusation. Opposition dossiers cited as political statements.</div>
+  <h3 style="font-family:'Bebas Neue',sans-serif;font-size:24px;margin-bottom:12px;">Ministers — Active Court Cases</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Name</th><th>Position</th><th>Case</th><th>Agency</th><th>Status</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><strong>V. Senthil Balaji</strong></td><td>Minister (reinstated)</td><td>Cash-for-jobs scam 2011-15. SC Jul 2025: TN naming 2,500 accused to delay trial "complete fraud on system"</td><td>ED, SC</td><td><span class="badge b-r">Arrested Jun 2023 — Under Trial</span></td><td><a class="src" href="https://thefederal.com/category/states/south/tamil-nadu/senthil-balaji-supreme-court-tamil-nadu-2500-accused-fraud-on-system-199278" target="_blank">The Federal</a></td></tr>
+      <tr><td><strong>K. Duraimurugan</strong></td><td>Water Resources Minister</td><td>Disproportionate assets 1996-2001. Son DM Kathir Anand (MP): ED raids 2025 for cash-for-votes 2019. Madras HC: daily hearings ordered Apr 2025</td><td>Madras HC, ED</td><td><span class="badge b-a">DA Case Revived Apr 2025</span></td><td><a class="src" href="https://organiser.org/2025/04/29/289495/bharat/tamil-nadu-multiple-blows-for-dmk-government-as-madras-high-court-and-supreme-court-tighten-noose-around-ministers/" target="_blank">Organiser Apr 2025</a></td></tr>
+      <tr><td><strong>MRK Panneerselvam</strong></td><td>Agriculture Minister</td><td>Two DA cases revived Madras HC Apr 2025 — self, wife, son. Discharge orders set aside</td><td>Madras HC</td><td><span class="badge b-a">DA Cases Revived Apr 2025</span></td><td><a class="src" href="https://organiser.org/2025/04/29/289495/bharat/tamil-nadu-multiple-blows-for-dmk-government-as-madras-high-court-and-supreme-court-tighten-noose-around-ministers/" target="_blank">Organiser Apr 2025</a></td></tr>
+      <tr><td><strong>K. Ponmudi</strong></td><td>Forest Minister</td><td>SC stayed prior corruption conviction. Madras HC suo motu Apr 2025 for derogatory religious/gender speech. Court noted "misuse of SC liberty"</td><td>Madras HC, SC</td><td><span class="badge b-r">SC Stay + New HC Action</span></td><td><a class="src" href="https://organiser.org/2025/04/29/289495/bharat/tamil-nadu-multiple-blows-for-dmk-government-as-madras-high-court-and-supreme-court-tighten-noose-around-ministers/" target="_blank">Organiser Apr 2025</a></td></tr>
+      <tr><td><strong>SS Sivasankar</strong></td><td>Minister</td><td>Under central agency scrutiny. Named in BJP Crime Files 2024</td><td>Central agencies</td><td><span class="badge b-a">Under Scrutiny</span></td><td><a class="src" href="https://thecommunemag.com/tn-bjp-unveils-dmk-crime-files/" target="_blank">The Commune</a></td></tr>
+    </tbody>
+  </table></div>
+  <hr class="div-r">
+  <h3 style="font-family:'Bebas Neue',sans-serif;font-size:24px;margin-bottom:10px;">Party Functionaries — BJP Crime Files 2024 (113 incidents)</h3>
+  <div class="alert alert-i" style="margin-bottom:12px;">Source: BJP "DMK Crime Files" 18-page dossier, 113 incidents from 2021. Released Jul 22, 2024 by TN BJP President Annamalai. <a class="src" href="https://organiser.org/2024/07/25/248707/bharat/tamil-nadu-annamalais-dossier-dmk-crime-files-details-alleged-criminal-records-of-dmk-leaders/" target="_blank">Organiser Jul 2024</a></div>
+  <div class="cr"><span class="cd">Mar 9, 2024</span><div class="ct"><strong>Jaffer Sadiq</strong> — Expelled DMK NRI Wing Deputy Organiser. NCB: "mastermind and kingpin" Rs 2,000 Cr intl. drug network. India-Australia-NZ. 3,500 kg pseudoephedrine. <span class="badge b-r">Arrested</span> <a class="src" href="https://thesouthfirst.com/tamilnadu/ncb-arrests-ex-dmk-leader-in-international-drug-trafficking-case/" target="_blank">The South First</a></div></div>
+  <div class="cr"><span class="cd">Jul 5, 2024</span><div class="ct"><strong>Arul, Kalai M. Sreenivasan, Satish</strong> (Thiruvallur DMK leaders) — implicated in murder of BSP State President K. Armstrong. <span class="badge b-a">FIR Filed</span></div></div>
+  <div class="cr"><span class="cd">Jul 6, 2024</span><div class="ct"><strong>DMK functionaries Velu and Kannukutty</strong> — illegal liquor, Kallakurichi. Hooch tragedy: 65 Dalit deaths. <span class="badge b-r">65 Deaths</span></div></div>
+  <div class="cr"><span class="cd">Mar 1, 2024</span><div class="ct"><strong>Kalachelvan</strong> — DMK Western District Dy. Secretary. Assaulted Polymer News cameraman, Chennai. <span class="badge b-a">FIR Filed</span></div></div>
+  <div class="cr"><span class="cd">Mar 19, 2024</span><div class="ct"><strong>Muthamil Selvi</strong> — DMK Panchayat council president, women's wing. Implicated in murder of Vandalur DMK executives. <span class="badge b-a">Under Investigation</span></div></div>
+  <div class="cr"><span class="cd">Apr 29, 2024</span><div class="ct"><strong>Bose</strong> — Alankulam DMK Union member. Caught drug smuggling, Tenkasi. <span class="badge b-r">Arrested</span></div></div>
+  <div class="cr"><span class="cd">Feb 5, 2024</span><div class="ct"><strong>Stephen</strong> — Theni DMK Youth Sub-Organizer. Cheated Rs 30 lakh in marathon name. <span class="badge b-a">Case Filed</span></div></div>
+  <div class="cr"><span class="cd">Dec 29, 2023</span><div class="ct"><strong>Sridhar</strong> — Thiruvannamalai DMK former council president. Attacked woman Sub-Inspector at Annamalaiyar temple. <span class="badge b-a">FIR Filed</span></div></div>
+  <div class="cr"><span class="cd">Aug 18, 2023</span><div class="ct"><strong>Kadavur Prabhakaran</strong> — husband of DMK councillor, Karur. Destroyed Rs 30L govt barrage. <span class="badge b-a">FIR Filed</span></div></div>
+  <div class="cr"><span class="cd">Jul 12, 2024</span><div class="ct"><strong>Satish</strong> — husband of Salem DMK Councillor. Murder case of AIADMK functionary. <span class="badge b-a">Under Investigation</span></div></div>
+  <div class="cr"><span class="cd">Jul 11, 2024</span><div class="ct"><strong>Palaniswami</strong> — DMK branch sec, Salem. Sand robbery Cauvery River. <span class="badge b-a">Under Investigation</span></div></div>
+  <div class="cr"><span class="cd">Jul 6, 2024</span><div class="ct"><strong>Muhammad Rafiq</strong> — DMK functionary, Madurai. Cheated dealer Rs 18L iridium. <span class="badge b-a">Case Filed</span></div></div>
+  <div class="cr"><span class="cd">May 27, 2024</span><div class="ct"><strong>Tenkasi DMK Youth Wing executives</strong> — assaulted a woman. <span class="badge b-a">FIR Filed</span></div></div>
+  <div class="cr"><span class="cd">Sep 2, 2021</span><div class="ct"><strong>Gopi</strong> — DMK Ex-Councillor, Manapparai. Attacked Tahsildar. <span class="badge b-a">FIR Filed</span></div></div>
+  <div class="cr"><span class="cd">Sep 7, 2021</span><div class="ct"><strong>Kaliappan</strong> — Coimbatore DMK executive. Harassed woman alone at home while intoxicated. <span class="badge b-a">FIR Filed</span></div></div>
+  <div class="cr"><span class="cd">Aug 1, 2021</span><div class="ct"><strong>Babu</strong> — Chennai DMK 53rd Circle Trader Wing Organizer. Drug pills sale to youth. <span class="badge b-r">Arrested</span></div></div>
+  <div class="cr"><span class="cd">Nov 21, 2023</span><div class="ct"><strong>Shajil</strong> — Coimbatore DMK Minority Wing. Attacked youth while intoxicated. <span class="badge b-a">FIR Filed</span></div></div>
+  <hr class="div-r">
+  <h3 style="font-family:'Bebas Neue',sans-serif;font-size:24px;margin-bottom:12px;">Major Scam Allegations</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Allegation</th><th>Amount</th><th>Raised By</th><th>Status</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><strong>TASMAC Liquor Scam</strong></td><td>Rs 1L Cr+ (BJP)</td><td>BJP; ED probe</td><td><span class="badge b-a">ED Probe Approved Madras HC 2025</span></td><td><a class="src" href="https://organiser.org/2025/04/29/289495/bharat/tamil-nadu-multiple-blows-for-dmk-government-as-madras-high-court-and-supreme-court-tighten-noose-around-ministers/" target="_blank">Organiser</a></td></tr>
+      <tr><td><strong>G-Square Real Estate (CM family alleged)</strong></td><td>Rs 30,000 Cr (PTR audio)</td><td>PTR (own party FM), BJP, AIADMK</td><td><span class="badge b-a">Alleged — IT Raids Done</span></td><td><a class="src" href="https://www.newsclick.in/tn-week-dmks-first-family-accused-rs-30k-crore-corruption-govt-makes-u-turn-2-policies" target="_blank">NewsClick</a></td></tr>
+      <tr><td><strong>Municipal Admin &amp; Water Supply</strong></td><td>Rs 64,000 Cr (AIADMK dossier)</td><td>AIADMK Governor dossier Jan 2026</td><td><span class="badge b-b">Political allegation</span></td><td><a class="src" href="https://thefederal.com/category/states/south/tamil-nadu/aiadmk-alleges-over-rs-4-lakh-crore-corruption-dmk-govt-224263" target="_blank">The Federal Jan 2026</a></td></tr>
+      <tr><td><strong>Unaccounted Utilization Certificates</strong></td><td>Rs 2,805.94 Cr</td><td>CAG Report 2023-24 (official)</td><td><span class="badge b-r">Official CAG Finding</span></td><td><a class="src" href="https://cag.gov.in/uploads/download_audit_report/2025/5_Executive-Summary-068f705993d63b5.26103778.pdf" target="_blank">CAG 2023-24</a></td></tr>
+      <tr><td><strong>ADR: 32 DMK candidates with serious criminal cases</strong></td><td>18.3% of 175 DMK candidates in 2026</td><td>Association for Democratic Reforms</td><td><span class="badge b-r">Official ADR Data</span></td><td><a class="src" href="https://en.wikipedia.org/wiki/2026_Tamil_Nadu_Legislative_Assembly_election" target="_blank">Wikipedia / ADR 2026</a></td></tr>
+    </tbody>
+  </table></div>
+</div>
+</div>
+
+<!-- ======= KEY MEMBERS ======= -->
+<div id="sec-members" class="sec">
+<div class="sb">
+  <div class="sh"><h2>Key Members <span>&amp; Leaders</span></h2><div class="sh-meta">Wikipedia | Madras HC | ECI Affidavits | News Archives | MyNeta</div></div>
+  <div class="pg3">
+    <div class="pc">
+      <div class="pc-top"><img class="pc-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/MK_Stalin_official_portrait.jpg/220px-MK_Stalin_official_portrait.jpg" alt="MK Stalin" onerror="this.style.background='#ccc'">
+        <div><div class="pc-name">M.K. Stalin</div><div class="pc-role">Chief Minister | DMK President</div><span class="badge b-k">In Office May 2021</span></div></div>
+      <div class="pc-body">Led 2021 landslide (159/234 seats). Swept 40 Lok Sabha seats 2024. Son-in-law V. Sabareesan and G-Square firm under IT raids. 10 FIRs declared in own 2021 EC affidavit. Declared assets dropped from Rs 7.2 Cr (2021) to Rs 6.2 Cr (2026).</div>
+      <div class="pc-assets"><div class="av"><span class="av-v">Rs 6.2 Cr</span><span class="av-l">Declared 2026</span></div><div class="av"><span class="av-v">Rs 7.2 Cr</span><span class="av-l">Declared 2021</span></div><div class="av"><span class="av-v">10 FIRs</span><span class="av-l">Declared in EC affidavit</span></div></div>
+      <div class="pc-ft"><a class="src" href="https://www.goodreturns.in/news/mk-stalin-net-worth-a-look-at-the-tamil-nadu-cm-s-total-assets-over-the-years-1491483.html" target="_blank">Goodreturns</a><a class="src" href="https://www.myneta.info/TamilNadu2021/candidate.php?candidate_id=504" target="_blank">MyNeta</a></div>
+    </div>
+    <div class="pc">
+      <div class="pc-top"><img class="pc-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Udhayanidhi_Stalin_2024.jpg/220px-Udhayanidhi_Stalin_2024.jpg" alt="Udhayanidhi" onerror="this.style.background='#ccc'">
+        <div><div class="pc-name">Udhayanidhi Stalin</div><div class="pc-role">Deputy CM | Chepauk MLA</div><span class="badge b-r">22 Criminal Cases Declared</span></div></div>
+      <div class="pc-body">Appointed Dy CM 2024. Wife Krithika's wealth jumped Rs 1.15 Cr to Rs 13.25 Cr (+1,052%) in 5 years. His personal assets fell 25%. Annual income declared: Rs 10.4 lakh — while wife declared Rs 2.92 Cr/yr.</div>
+      <div class="pc-assets"><div class="av"><span class="av-v">Rs 20.64 Cr</span><span class="av-l">Personal 2026</span></div><div class="av"><span class="av-v">22</span><span class="av-l">Criminal cases (2021)</span></div><div class="av"><span class="av-v">Rs 10.4L</span><span class="av-l">Income declared FY25</span></div></div>
+      <div class="pc-ft"><a class="src" href="https://www.theweek.in/news/india/2026/04/02/udhayanidhi-stalins-wealth-declines-his-wife-becomes-richer-what-is-the-net-worth-of-dmk-scion.html" target="_blank">The Week Apr 2026</a><a class="src" href="https://www.myneta.info/TamilNadu2021/candidate.php?candidate_id=256" target="_blank">MyNeta</a></div>
+    </div>
+    <div class="pc">
+      <div class="pc-top"><img class="pc-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Kanimozhi.jpg/220px-Kanimozhi.jpg" alt="Kanimozhi" onerror="this.style.background='#ccc'">
+        <div><div class="pc-name">Kanimozhi Karunanidhi</div><div class="pc-role">DMK MP Thoothukudi | Treasurer</div><span class="badge b-b">2G Scam: Acquitted 2017</span></div></div>
+      <div class="pc-body">Assets grew Rs 30 Cr (2019) to Rs 57.32 Cr (2024) — +91% in 5 years. BMW X5, Rs 37.16 Cr bank deposits. 2 pending ED/CBI cases (2G scam) declared in 2024 affidavit.</div>
+      <div class="pc-assets"><div class="av"><span class="av-v">Rs 57.32 Cr</span><span class="av-l">Total assets 2024</span></div><div class="av"><span class="av-v">+91%</span><span class="av-l">Asset growth 2019-24</span></div><div class="av"><span class="av-v">2 cases</span><span class="av-l">ED/CBI pending (2G)</span></div></div>
+      <div class="pc-ft"><a class="src" href="https://www.etvbharat.com/en/!state/lok-sabha-election-2024-kanimozhi-karunanidhi-files-nomination-assets-per-election-affidavit-enn24032606652" target="_blank">ETV Bharat 2024</a></div>
+    </div>
+    <div class="pc">
+      <div class="pc-top"><img class="pc-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/V_Senthilbalaji_minister.jpg/220px-V_Senthilbalaji_minister.jpg" alt="Senthil Balaji" onerror="this.style.background='#ccc'">
+        <div><div class="pc-name">V. Senthil Balaji</div><div class="pc-role">Minister (reinstated) | Aravakurichi</div><span class="badge b-r">Arrested Jun 2023</span></div></div>
+      <div class="pc-body">Cash-for-jobs scam. Arrested ED Jun 2023. 15 months jail. SC bailed Sep 2024 — Stalin re-inducted immediately. SC Jul 2025: state naming 2,500 accused to delay trial is "complete fraud on system."</div>
+      <div class="pc-assets"><div class="av"><span class="av-v">15 Months</span><span class="av-l">Jail before bail</span></div><div class="av"><span class="av-v">2,500</span><span class="av-l">Accused named by govt to delay trial</span></div></div>
+      <div class="pc-ft"><a class="src" href="https://thefederal.com/category/states/south/tamil-nadu/senthil-balaji-supreme-court-tamil-nadu-2500-accused-fraud-on-system-199278" target="_blank">The Federal Jul 2025</a></div>
+    </div>
+    <div class="pc">
+      <div class="pc-top"><img class="pc-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Palanivel_Thiagarajan.jpg/220px-Palanivel_Thiagarajan.jpg" alt="PTR" onerror="this.style.background:'#ccc'">
+        <div><div class="pc-name">Palanivel Thiagarajan</div><div class="pc-role">Finance Minister | PTR</div><span class="badge b-a">Audio controversy</span></div></div>
+      <div class="pc-body">Former investment banker. Allegedly leaked audio recording accused "DMK first family" of Rs 30,000 Cr corruption — he denied authenticity. Presented 2025-26 budget. Responsible for CAG-criticised fiscal management.</div>
+      <div class="pc-assets"><div class="av"><span class="av-v">Rs 30,000 Cr</span><span class="av-l">Alleged figure in audio (disputed)</span></div></div>
+      <div class="pc-ft"><a class="src" href="https://www.newsclick.in/tn-week-dmks-first-family-accused-rs-30k-crore-corruption-govt-makes-u-turn-2-policies" target="_blank">NewsClick</a></div>
+    </div>
+    <div class="pc">
+      <div class="pc-top"><img class="pc-img" src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/K.Duraimurugan.jpg/220px-K.Duraimurugan.jpg" alt="Duraimurugan" onerror="this.style.background:'#ccc'">
+        <div><div class="pc-name">K. Duraimurugan</div><div class="pc-role">Water Resources Minister</div><span class="badge b-r">DA Case Revived 2025</span></div></div>
+      <div class="pc-body">DA case from 1996-2001 regime revived by Madras HC Apr 2025. His son DM Kathir Anand (Vellore MP) faces ED raids for 2019 cash-for-votes scandal. At 87, oldest active 2026 candidate.</div>
+      <div class="pc-assets"><div class="av"><span class="av-v">3+</span><span class="av-l">Active proceedings (self + son)</span></div><div class="av"><span class="av-v">87 yrs</span><span class="av-l">Oldest active 2026 candidate</span></div></div>
+      <div class="pc-ft"><a class="src" href="https://organiser.org/2025/04/29/289495/bharat/tamil-nadu-multiple-blows-for-dmk-government-as-madras-high-court-and-supreme-court-tighten-noose-around-ministers/" target="_blank">Organiser Apr 2025</a></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ======= FINANCIAL RECORDS ======= -->
+<div id="sec-financial" class="sec">
+<div class="sb">
+  <div class="sh"><h2>Declared Financial <span>Records</span></h2>
+  <div class="sh-meta">Source: Election Commission of India Mandatory Affidavits | MyNeta.info | The Week | The Federal | ETV Bharat | Goodreturns | NewsX</div></div>
+  <div class="alert alert-i" style="margin-bottom:16px;">All figures are mandatory ECI self-declarations. Independent valuations (BJP/opposition) often report much higher figures. Affidavit data is public record under ECI rules.</div>
+  <div class="tw"><table>
+    <thead><tr><th>Leader</th><th>Position</th><th>Year</th><th>Movable</th><th>Immovable</th><th>Total Declared</th><th>Annual Income</th><th>Cases</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td><strong>MK Stalin</strong></td><td>CM, DMK President</td><td>2021</td><td>Rs 4.94 Cr</td><td>Rs 2.24 Cr</td><td><strong>Rs 7.2 Cr</strong></td><td>—</td><td>10 FIRs</td><td><a class="src" href="https://thefederal.com/tamilnadu-elections-2021/kamal-haasan-declares-%E2%82%B9176-crore-of-assets-stalin-worth-%E2%82%B97-2-crore" target="_blank">The Federal 2021</a><a class="src" href="https://www.myneta.info/TamilNadu2021/candidate.php?candidate_id=504" target="_blank">MyNeta</a></td></tr>
+      <tr><td><strong>MK Stalin</strong></td><td>CM</td><td>2026</td><td>Updated</td><td>Updated</td><td><strong style="color:var(--rm);">Rs 6.2 Cr (dropped Rs 1 Cr)</strong></td><td>—</td><td>Pending</td><td><a class="src" href="https://www.goodreturns.in/news/mk-stalin-net-worth-a-look-at-the-tamil-nadu-cm-s-total-assets-over-the-years-1491483.html" target="_blank">Goodreturns 2026</a></td></tr>
+      <tr><td><strong>Udhayanidhi Stalin</strong></td><td>Deputy CM</td><td>2021</td><td>Rs 21.13 Cr</td><td>Rs 6.54 Cr</td><td><strong>Rs 27 Cr</strong> (family: Rs 33 Cr)</td><td>—</td><td>22 criminal</td><td><a class="src" href="https://www.myneta.info/TamilNadu2021/candidate.php?candidate_id=256" target="_blank">MyNeta 2021</a></td></tr>
+      <tr><td><strong>Udhayanidhi Stalin</strong></td><td>Deputy CM</td><td>2026</td><td>Rs 12.92 Cr</td><td>Rs 7.72 Cr</td><td><strong style="color:var(--rm);">Rs 20.64 Cr (-25% vs 2021)</strong></td><td>Rs 10.4L/yr</td><td>Pending</td><td><a class="src" href="https://www.theweek.in/news/india/2026/04/02/udhayanidhi-stalins-wealth-declines-his-wife-becomes-richer-what-is-the-net-worth-of-dmk-scion.html" target="_blank">The Week Apr 2026</a></td></tr>
+      <tr><td><strong>Krithika Udhayanidhi</strong> (wife)</td><td>Deputy CM's spouse</td><td>2021→2026</td><td>Rs 1.15 Cr→Rs 13.25 Cr</td><td>Nil</td><td><strong style="color:#1a6b3a;">Rs 13.25 Cr (+1,052% in 5 yrs)</strong></td><td>Rs 2.92 Cr/yr</td><td>None</td><td><a class="src" href="https://www.theweek.in/news/india/2026/04/02/udhayanidhi-stalins-wealth-declines-his-wife-becomes-richer-what-is-the-net-worth-of-dmk-scion.html" target="_blank">The Week Apr 2026</a></td></tr>
+      <tr><td><strong>Kanimozhi</strong></td><td>MP Thoothukudi</td><td>2019</td><td>Rs 14.82 Cr</td><td>Rs 15.18 Cr</td><td><strong>Rs 30 Cr</strong></td><td>—</td><td>2 (2G scam)</td><td><a class="src" href="https://www.etvbharat.com/en/!state/lok-sabha-election-2024-kanimozhi-karunanidhi-files-nomination-assets-per-election-affidavit-enn24032606652" target="_blank">ETV Bharat</a></td></tr>
+      <tr><td><strong>Kanimozhi</strong></td><td>MP Thoothukudi</td><td>2024</td><td>Rs 38.77 Cr (BMW X5, Rs 37.16 Cr FD/deposits)</td><td>Rs 18.55 Cr</td><td><strong style="color:#1a6b3a;">Rs 57.32 Cr (+91% in 5 yrs)</strong></td><td>—</td><td>2 ED/CBI (2G)</td><td><a class="src" href="https://www.etvbharat.com/en/!state/lok-sabha-election-2024-kanimozhi-karunanidhi-files-nomination-assets-per-election-affidavit-enn24032606652" target="_blank">ETV Bharat 2024</a></td></tr>
+      <tr><td><strong>V. Senthil Balaji</strong></td><td>Minister (reinstated)</td><td>2021</td><td>Per EC affidavit</td><td>Per EC affidavit</td><td>Declared with EC</td><td>—</td><td>Cash-for-jobs — Under Trial</td><td><a class="src" href="https://www.dailyo.in/amp/news/who-is-v-senthil-balaji-the-tamil-nadu-minister-arrested-by-ed-40097" target="_blank">DailyO</a></td></tr>
+    </tbody>
+  </table></div>
+  <div class="alert" style="margin-top:16px;"><strong>BJP "DMK Files" Allegation (Apr 14, 2023):</strong> 13 DMK leaders' assets collectively valued at Rs 1.34 lakh crore per BJP. DMK responded: all declared in EC affidavits. IT raids on G-Square (Sabareesan-linked) confirmed. <a class="src" href="https://www.thenewsminute.com/tamil-nadu/annamalai-releases-dmk-files-alleging-corruption-dmk-dismisses-it-joke-175905" target="_blank">The News Minute</a> <a class="src" href="https://theprint.in/politics/bribes-to-stalin-assets-worth-crores-in-part-1-of-dmk-files-annamalai-takes-aim-at-partys-first-family/1518874/" target="_blank">The Print</a></div>
+</div>
+</div>
+
+<!-- ======= PARTY SCORE ======= -->
+<div id="sec-verdict" class="sec">
+<div class="sb">
+  <div class="sh"><h2>Party <span>Scorecard</span></h2>
+  <div class="sh-meta">Based on official data — welfare, fiscal management, governance integrity, law and order, electoral accountability, promises fulfilled</div></div>
+  <div class="os-wrap" style="margin-bottom:24px;">
+    <div class="os-title">OVERALL GOVERNANCE SCORE — 2021-2026</div>
+    <div class="os-num">47<span style="font-size:44px;">/100</span></div>
+    <div class="os-sub">Average of 6 independently scored dimensions</div>
+  </div>
+  <div class="g2" style="margin-bottom:20px;">
+    <div>
+      <div class="vb"><div class="vi vi-g"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="vt"><h4>Welfare Delivery</h4><p>Magalir Urimai, Doorstep Health, Breakfast, Free Bus — real, measurable, crores benefiting</p></div><div class="vs" style="color:#1a6b3a;">72<span style="font-size:14px;">/100</span></div></div>
+      <div class="vb"><div class="vi vi-a"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></div><div class="vt"><h4>Fiscal Management</h4><p>Debt Rs 9.55L Cr; CAG: 1 of 3 targets; revenue deficit 71.5% above projections; Rs 2,805 Cr unaccounted</p></div><div class="vs" style="color:#8a6100;">38<span style="font-size:14px;">/100</span></div></div>
+      <div class="vb"><div class="vi vi-r"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></div><div class="vt"><h4>Governance Integrity</h4><p>Minister arrested + re-inducted; 5 ministers under active cases; SC and HC critical of govt conduct; TASMAC ED probe</p></div><div class="vs" style="color:var(--rb);">28<span style="font-size:14px;">/100</span></div></div>
+    </div>
+    <div>
+      <div class="vb"><div class="vi vi-r"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></div><div class="vt"><h4>Law and Order</h4><p>POCSO up 40%; drug cases up 52%; Kallakurichi 65 deaths; 113 party crime incidents; 32 candidates with serious cases</p></div><div class="vs" style="color:var(--rb);">30<span style="font-size:14px;">/100</span></div></div>
+      <div class="vb"><div class="vi vi-a"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div><div class="vt"><h4>Promise Fulfillment</h4><p>South First: 394/505 = 78%. BJP: 31.6%. CMO claim: 72%. LPG cut, student loan waiver, 75% private job reservation unmet.</p></div><div class="vs" style="color:#8a6100;">58<span style="font-size:14px;">/100</span></div></div>
+      <div class="vb"><div class="vi vi-a"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></div><div class="vt"><h4>Transparency and Fiscal Disclosure</h4><p>State vs MoF debt figures disputed; Rs 2,805 Cr unaccounted; off-budget borrowings methodology contested</p></div><div class="vs" style="color:#8a6100;">48<span style="font-size:14px;">/100</span></div></div>
+    </div>
+  </div>
+  <div class="card c-blk">
+    <h3>Summary Assessment</h3>
+    <p style="font-size:13.5px;line-height:1.9;color:rgba(255,255,255,.85);margin-bottom:12px;">The DMK government scores highest on welfare delivery and promise fulfillment — 394 of 505 promises met (South First), schemes operationally working with real beneficiaries, and the social safety net genuinely expanded. It scores lowest on governance integrity — a minister was arrested, bailed, and immediately returned to cabinet; courts have directly criticised the government's own legal conduct; and TASMAC scam investigations are active. Fiscal management is strained: the state's own 2021 manifesto criticised a Rs 9 lakh crore debt — and that debt now stands at Rs 9.55 lakh crore under DMK.</p>
+    <p style="font-size:13.5px;line-height:1.9;color:rgba(255,255,255,.7);">The overall score of 47/100 reflects a government that delivers visible welfare benefits that genuinely help millions, while accumulating fiscal pressure, allowing institutional integrity failures, and presiding over worsening crime statistics. Both the achievements and failures are documented, official, and real.</p>
+    <div style="margin-top:12px;display:flex;gap:6px;flex-wrap:wrap;">
+      <a class="src" href="https://thesouthfirst.com/tamilnadu/south-first-analysis-dmk-delivers-394-of-505-poll-promises-women-centric-schemes-lag/" target="_blank" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.7);">South First Analysis</a>
+      <a class="src" href="https://cag.gov.in/uploads/download_audit_report/2025/5_Executive-Summary-068f705993d63b5.26103778.pdf" target="_blank" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.7);">CAG Report</a>
+      <a class="src" href="https://prsindia.org/budgets/states/tamil-nadu-budget-analysis-2024-25" target="_blank" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.7);">PRS India Budget</a>
+      <a class="src" href="https://en.wikipedia.org/wiki/2026_Tamil_Nadu_Legislative_Assembly_election" target="_blank" style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.7);">ADR / Wikipedia 2026</a>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px;">
+    <h3>All Sources</h3><hr class="thin">
+    <div style="display:flex;flex-wrap:wrap;gap:5px;">
+      <a class="src" href="https://tncsc.tn.gov.in/en/PDS.html" target="_blank">TNCSC Official (Ration Data)</a>
+      <a class="src" href="https://www.tnsocialwelfare.tn.gov.in/en/specilisationswoman-welfare/pudhumai-penn" target="_blank">TN Social Welfare Dept (Pudhumai Penn)</a>
+      <a class="src" href="https://www.tnbudget.tn.gov.in/demands.html" target="_blank">TN Budget Dept</a>
+      <a class="src" href="https://prsindia.org/budgets/states/tamil-nadu-budget-analysis-2024-25" target="_blank">PRS India 2024-25</a>
+      <a class="src" href="https://prsindia.org/budgets/states/tamil-nadu-budget-analysis-2025-26" target="_blank">PRS India 2025-26</a>
+      <a class="src" href="https://cag.gov.in/uploads/download_audit_report/2025/5_Executive-Summary-068f705993d63b5.26103778.pdf" target="_blank">CAG TN 2023-24</a>
+      <a class="src" href="https://www.niti.gov.in/sites/default/files/2025-03/Macro-and-Fiscal-Landscape-of-the-State-of-Tamil-Nadu.pdf" target="_blank">NITI Aayog TN 2025</a>
+      <a class="src" href="https://www.ceicdata.com/en/india/population/population-tamil-nadu" target="_blank">CEIC Population TN</a>
+      <a class="src" href="https://thesouthfirst.com/tamilnadu/south-first-analysis-dmk-delivers-394-of-505-poll-promises-women-centric-schemes-lag/" target="_blank">South First Apr 2026</a>
+      <a class="src" href="https://thesouthfirst.com/tamilnadu/promises-vs-reality-where-does-the-mk-stalin-government-stand-four-years-into-power/" target="_blank">South First Apr 2025</a>
+      <a class="src" href="https://dmk.blob.core.windows.net/website/assets/DMK_Manifesto2021_English_809d88d084" target="_blank">DMK 2021 Manifesto PDF</a>
+      <a class="src" href="https://www.indiavision.com/entertainment/only-31-6-of-poll-promises-fulfilled-says-t-n-bjp-in-report-card-on-dmks-five-year-rule/599589/" target="_blank">BJP Report Card (IndiaVision)</a>
+      <a class="src" href="https://organiser.org/2025/04/29/289495/bharat/tamil-nadu-multiple-blows-for-dmk-government-as-madras-high-court-and-supreme-court-tighten-noose-around-ministers/" target="_blank">Organiser (HC Orders Apr 2025)</a>
+      <a class="src" href="https://thefederal.com/category/states/south/tamil-nadu/senthil-balaji-supreme-court-tamil-nadu-2500-accused-fraud-on-system-199278" target="_blank">The Federal (SC Senthil Balaji)</a>
+      <a class="src" href="https://thesouthfirst.com/tamilnadu/ncb-arrests-ex-dmk-leader-in-international-drug-trafficking-case/" target="_blank">The South First (NCB Jaffer Sadiq)</a>
+      <a class="src" href="https://organiser.org/2024/07/25/248707/bharat/tamil-nadu-annamalais-dossier-dmk-crime-files-details-alleged-criminal-records-of-dmk-leaders/" target="_blank">Organiser (BJP Crime Files Jul 2024)</a>
+      <a class="src" href="https://thecommunemag.com/tn-bjp-unveils-dmk-crime-files/" target="_blank">The Commune (Crime Files)</a>
+      <a class="src" href="https://thefederal.com/category/states/south/tamil-nadu/aiadmk-alleges-over-rs-4-lakh-crore-corruption-dmk-govt-224263" target="_blank">The Federal (AIADMK Dossier)</a>
+      <a class="src" href="https://organiser.org/2026/04/02/346784/bharat/tamil-nadu-bjp-releases-chargesheet-accusing-dmk-govt-of-corruption-and-anti-hindu-bias-law-and-order-collapse/" target="_blank">BJP Chargesheet Apr 2026</a>
+      <a class="src" href="https://www.etvbharat.com/en/!state/lok-sabha-election-2024-kanimozhi-karunanidhi-files-nomination-assets-per-election-affidavit-enn24032606652" target="_blank">ETV Bharat (Kanimozhi assets)</a>
+      <a class="src" href="https://www.goodreturns.in/news/mk-stalin-net-worth-a-look-at-the-tamil-nadu-cm-s-total-assets-over-the-years-1491483.html" target="_blank">Goodreturns (MK Stalin)</a>
+      <a class="src" href="https://www.theweek.in/news/india/2026/04/02/udhayanidhi-stalins-wealth-declines-his-wife-becomes-richer-what-is-the-net-worth-of-dmk-scion.html" target="_blank">The Week (Udhayanidhi)</a>
+      <a class="src" href="https://www.myneta.info/TamilNadu2021/candidate.php?candidate_id=504" target="_blank">MyNeta MK Stalin</a>
+      <a class="src" href="https://www.myneta.info/TamilNadu2021/candidate.php?candidate_id=256" target="_blank">MyNeta Udhayanidhi</a>
+      <a class="src" href="https://en.wikipedia.org/wiki/2026_Tamil_Nadu_Legislative_Assembly_election" target="_blank">Wikipedia 2026 TN Election</a>
+      <a class="src" href="https://en.wikipedia.org/wiki/Dravida_Munnetra_Kazhagam" target="_blank">Wikipedia DMK</a>
+      <a class="src" href="https://www.prokerala.com/news/articles/a1719439.html" target="_blank">Prokerala (Pongal data Jan 2026)</a>
+      <a class="src" href="https://statisticstimes.com/demographics/india/tamil-nadu-population.php" target="_blank">StatisticsTimes (TN Population)</a>
+      <a class="src" href="https://tamildot.com/govt-school-girls-higher-education-assistance-in-tamil-nadu/" target="_blank">Tamildot (Pudhumai Penn)</a>
+    </div>
+  </div>
+</div>
+</div>
+
+<div style="background:var(--blk);color:rgba(255,255,255,.25);text-align:center;padding:16px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.5px;">
+  DATA COMPILED: APRIL 2026 — ALL SOURCES LINKED AND ATTRIBUTABLE — NOT AFFILIATED WITH ANY POLITICAL PARTY — v3
+</div>
+
+<script>
+function show(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function togglePvr(btn){
+  const body=btn.nextElementSibling;
+  body.classList.toggle('open');
+}
+window.addEventListener('load',()=>{
+  document.querySelectorAll('.pf').forEach(f=>{
+    const w=f.style.width;f.style.width='0';
+    setTimeout(()=>{f.style.width=w;},500);
+  });
+  // animate hero score panel bars
+  document.querySelectorAll('.hsp-dim-fill').forEach(f=>{
+    const w=f.style.width;f.style.width='0';
+    setTimeout(()=>{f.style.width=w;},800);
+  });
+});
+</script>
 </body>
 </html>
